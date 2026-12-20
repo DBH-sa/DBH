@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ديجتال بزنس هاوس · من القرارات إلى أثر مستدام</title><meta name="theme-color" content="#0B1738">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ===== splash (≤ 2s) ===== */
+.spl{position:fixed;inset:0;z-index:200;background:radial-gradient(60% 50% at 50% 40%,rgba(8,103,193,.28),transparent 70%),var(--navy);display:grid;place-items:center;clip-path:circle(150% at 50% 46%);transition:clip-path .6s cubic-bezier(.7,0,.25,1)}
+.spl.gone{clip-path:circle(0% at 50% 46%)}
+.sbx{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.spl svg{width:min(200px,48vw);overflow:visible}
+.spl .roof{fill:none;stroke:url(#sg);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:300;stroke-dashoffset:300;animation:draw .45s cubic-bezier(.6,0,.3,1) forwards}
+.spl .sq{fill:#2b3b66;transform-box:fill-box;transform-origin:center;animation:lit .2s forwards}
+.spl .sq:nth-of-type(1){animation-delay:.45s}.spl .sq:nth-of-type(2){animation-delay:.6s}.spl .sq:nth-of-type(3){animation-delay:.75s}.spl .sq:nth-of-type(4){animation-delay:.9s}
+@keyframes lit{to{fill:var(--lime);filter:drop-shadow(0 0 6px rgba(186,236,77,.8))}}
+.sst{list-style:none;padding:0;display:flex;gap:6px;align-items:center;font-family:var(--fh);font-weight:700;font-size:clamp(15px,2vw,20px);color:rgba(255,255,255,.28)}
+.sst li{display:flex;align-items:center;gap:6px;animation:on .2s forwards}
+.sst li+li:before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+.sst li:nth-child(1){animation-delay:.45s}.sst li:nth-child(2){animation-delay:.6s}.sst li:nth-child(3){animation-delay:.75s}.sst li:nth-child(4){animation-delay:.9s}
+@keyframes on{to{color:#fff}}
+.ssl{opacity:0;transform:translateY(6px);animation:sl .35s 1.02s var(--e-out) forwards;color:var(--lime);font-family:var(--fh);font-weight:700;font-size:clamp(19px,2.8vw,28px)}
+@keyframes sl{to{opacity:1;transform:none}}
+.spl .skp{position:absolute;bottom:24px;inset-inline-end:24px;background:none;border:1px solid var(--line);color:#c9d7f2;border-radius:999px;padding:6px 14px;font-size:13px}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+.box.ready{animation:spin 6s linear infinite,rdy 1.2s var(--e-out)}
+@keyframes rdy{0%{box-shadow:0 0 0 0 rgba(186,236,77,.55)}100%{box-shadow:0 0 0 22px rgba(186,236,77,0)}}
+/* ===== hero ===== */
+.hero{min-height:100vh;padding:120px 0 60px;position:relative;overflow:hidden;display:flex;align-items:center;background:radial-gradient(70% 55% at 50% -8%,rgba(8,103,193,.5),transparent 70%),radial-gradient(50% 40% at 85% 20%,rgba(110,33,173,.28),transparent 70%),var(--navy);color:#fff}
+.hero:before{content:"";position:absolute;inset:auto 0 0;height:45%;background-image:linear-gradient(rgba(127,178,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,255,.09) 1px,transparent 1px);background-size:56px 56px;transform:perspective(600px) rotateX(58deg);transform-origin:bottom;mask-image:linear-gradient(to top,#000,transparent);-webkit-mask-image:linear-gradient(to top,#000,transparent)}
+.hero .wrap{position:relative;width:100%;text-align:center}
+.hero .ey{margin:0}
+.hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.2;margin-top:10px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7fb6f2,#bf9cf0,#BAEC4D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#b8c8ea;font-size:18px;max-width:680px;margin:14px auto 0}
+.modes{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin-top:26px}
+.modes button{background:none;border:0;color:#c9d7f2;border-radius:999px;padding:8px 18px;font-weight:700;font-size:14.5px;transition:all .25s}
+.modes button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.modes button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff6b5b;margin-inline-end:6px;vertical-align:middle;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#c9d7f2;margin-top:14px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);flex:none}
+.tag{max-width:720px;font-size:14px;line-height:1.7;text-align:start}.tag b{flex:none;background:rgba(186,236,77,.14);color:var(--lime);border:1px solid rgba(186,236,77,.35);border-radius:999px;padding:1px 10px;font-size:12.5px;margin-inline-end:8px}
+.box{max-width:760px;margin:12px auto 0;position:relative;border-radius:22px;padding:2px;background:conic-gradient(from var(--ang,0deg),rgba(8,103,193,.9),rgba(110,33,173,.9),rgba(186,236,77,.9),rgba(8,103,193,.9));animation:spin 6s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.box form{display:flex;gap:8px;align-items:center;background:#0c1a40;border-radius:20px;padding:8px}
+.box input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:17px;padding:12px 14px;min-width:0;outline:none}
+.box input::placeholder{color:#7f93bd}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--navy);border:0;border-radius:14px;padding:13px 20px;font-weight:800;font-size:15.5px;white-space:nowrap;transition:transform .12s,box-shadow .2s}
+.go:hover{box-shadow:0 8px 24px rgba(186,236,77,.35)}.go:active{transform:scale(.97)}
+.crisis{max-width:760px;margin:12px auto 0;text-align:center}
+.crisis p{color:#c9d7f2;font-size:16.5px}
+.crisis .why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.crisis .why div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;color:#dbe6ff}
+.crisis .why b{display:block;font-family:var(--fh);font-size:22px;color:var(--lime)}
+@media(max-width:640px){.crisis .why{grid-template-columns:1fr}}
+.out{max-width:960px;margin:22px auto 0;text-align:start}
+.rep{background:#fff;color:var(--ink);border-radius:22px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative;overflow:hidden;animation:rise .45s var(--e-out)}
+.rep:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--tri)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.rh{display:grid;grid-template-columns:1fr 230px;gap:20px;align-items:start}
+@media(max-width:760px){.rh{grid-template-columns:1fr}}
+.rh h3{font-size:22px;line-height:1.45}
+.rh .q{color:var(--muted);font-size:14px}
+.risk{border:1px solid #e3e9f4;border-radius:16px;padding:14px}
+.risk small{color:var(--muted)}.risk b{display:block;font-family:var(--fh);font-size:24px}
+.risk .tr{height:8px;border-radius:8px;background:#eef2f8;overflow:hidden;margin:8px 0}.risk .tr i{display:block;height:100%;border-radius:8px;transition:width .8s var(--e-out)}
+.b0 b{color:#127a3a}.b0 .tr i{background:#22a06b}.b1 b{color:#9a5b00}.b1 .tr i{background:#e6a23c}.b2 b{color:#b3311b}.b2 .tr i{background:#d9543b}.b3 b{color:#7a0f0f}.b3 .tr i{background:#a11}
+.stl{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;counter-reset:s}
+.stl li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid #eef2f8;border-radius:12px;counter-increment:s}
+.stl li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:8px;background:var(--navy);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:13px}
+.stl small{display:block;color:var(--muted);font-size:12.5px}
+.ra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid #eef2f8}
+.ra .svch{font-size:13.5px;color:var(--muted)}
+.ra .svch a{color:var(--lblue);font-weight:700}
+.disc{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* drill inside hero */
+.dq .tp{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+.dq .tm{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:#b3311b}
+.dq .bar{height:5px;background:#eef2f8;border-radius:5px;margin:10px 0 14px;overflow:hidden}.dq .bar i{display:block;height:100%;background:var(--tri);transition:width .4s}
+.dq .ev{font-size:18px;font-weight:700;line-height:1.8}
+.dq .ops{display:grid;gap:8px;margin-top:14px}
+.dq .ops button{text-align:start;background:#fff;border:1.5px solid #dfe6f2;border-radius:14px;padding:12px 14px;font-size:15.5px;transition:all .2s}
+.dq .ops button:hover:not(:disabled){border-color:var(--navy);background:#f6f9fe}
+.dq .ops .ok{border-color:#22a06b;background:#eefaf3}.dq .ops .no{border-color:#d9543b;background:#fdf0ed}
+.dq .fb{margin-top:12px;font-weight:700}.dq .fb.okt{color:#127a3a}.dq .fb.not{color:#b3311b}
+.dq .ref{font-size:13px;color:var(--muted);margin-top:6px}
+.score{display:flex;gap:14px;align-items:center}
+.score .ring{--v:0;width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--lime) calc(var(--v)*1%),#eef2f8 0);display:grid;place-items:center;flex:none}
+.score .ring b{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--fh);font-size:20px}
+/* ===== production line ===== */
+.sec.dark h2{color:#fff}.sec.dark .sub{color:#b8c8ea}
+.stabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.stabs button{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#dbe6ff;border-radius:16px;padding:10px 16px;font-weight:700;transition:all .25s}
+.stabs button .ic{width:22px;height:22px}
+.stabs button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.fac{display:grid;grid-template-columns:330px 1fr;gap:22px;margin-top:20px;align-items:stretch}
+@media(max-width:980px){.fac{grid-template-columns:1fr}}
+.fside{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:22px;padding:20px}
+.fside p{color:#c9d7f2}
+.fside small{display:block;color:var(--lime);font-weight:700;margin-top:14px;font-size:13px}
+.fsvc{display:grid;gap:8px;margin-top:8px}
+.fsvc button{text-align:start;background:none;border:1px solid var(--line);color:#dbe6ff;border-radius:12px;padding:9px 12px;font-size:14.5px;display:flex;gap:10px;align-items:center;transition:all .2s}
+.fsvc button i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c,#7fb6f2)}
+.fsvc button[aria-pressed=true]{background:rgba(186,236,77,.12);border-color:var(--lime);color:#fff}
+.floor{background:linear-gradient(180deg,#0e1f4d,#091534);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl button{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:10px;padding:6px 12px;font-size:13.5px}
+.ctl button:hover{border-color:#fff}
+.ctl .now{margin-inline-start:auto;font-size:13.5px;color:#c9d7f2}
+.line{position:relative;margin:26px 0 8px;padding:0 6px}
+.belt{position:absolute;inset-inline:0;top:64px;height:14px;border-radius:8px;background:repeating-linear-gradient(90deg,#1d3470 0 14px,#16295a 14px 28px);animation:belt 1s linear infinite;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
+.belt.paused{animation-play-state:paused}
+@keyframes belt{to{background-position:28px 0}}
+[dir=rtl] .belt{animation-direction:reverse}
+.sts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+.st{background:none;border:0;color:#9fb3dc;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0}
+.mach{width:72px;height:56px;border-radius:14px 14px 6px 6px;background:#13285e;border:1px solid var(--line);display:grid;place-items:center;position:relative;transition:all .3s}
+.mach .ic{width:26px;height:26px}
+.mach:after{content:"";position:absolute;top:-8px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#2a3d6e;transition:all .3s}
+.st.on .mach{background:var(--navy);border-color:var(--lime);color:var(--lime);box-shadow:0 0 0 6px rgba(186,236,77,.08),0 0 30px rgba(186,236,77,.25)}
+.st.on .mach:after{background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.st.dn .mach{color:#fff}.st.dn .mach:after{background:#22a06b}
+.st b{font-family:var(--fh);font-size:15px;margin-top:22px}
+.st.on b{color:#fff}
+.pkg{position:absolute;top:44px;width:40px;height:30px;border-radius:8px;background:var(--lime);box-shadow:0 8px 20px rgba(186,236,77,.4);display:grid;place-items:center;color:var(--navy);font-weight:800;font-size:12px;transition:inset-inline-start .9s cubic-bezier(.6,0,.3,1);z-index:2;inset-inline-start:0}
+.pkg:before{content:"";position:absolute;inset:6px 8px auto;height:2px;background:rgba(11,23,56,.3)}
+.stpane{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px;min-height:96px}
+.stpane small{color:var(--lime);font-weight:700}.stpane b{display:block;font-family:var(--fh);font-size:18px;color:#fff;margin:2px 0 4px}
+.stpane p{color:#c9d7f2}
+.outp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.outp span{background:#fff;color:var(--ink);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;animation:rise .4s var(--e-out) both}
+.outp span:nth-child(2){animation-delay:.08s}.outp span:nth-child(3){animation-delay:.16s}.outp span:nth-child(4){animation-delay:.24s}
+@media(max-width:640px){.outp{grid-template-columns:1fr 1fr}.mach{width:54px;height:46px}.st b{font-size:13px}}
+/* ===== services explorer ===== */
+.svx{display:grid;grid-template-columns:340px 1fr;gap:24px;margin-top:30px;align-items:start}
+@media(max-width:980px){.svx{grid-template-columns:1fr}}
+.svl{list-style:none;padding:0;display:grid;gap:6px}
+.svl button{width:100%;text-align:start;background:#fff;border:1px solid #e3e9f4;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:15px;transition:all .2s;color:var(--ink)}
+.svl button:hover{border-color:#b9c7e0}
+.svl button em{font-style:normal;font-family:var(--fh);color:#93a4c6;font-size:13px;min-width:22px}
+.svl button[aria-current=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 10px 26px rgba(11,23,56,.2)}
+.svl button[aria-current=true] em{color:var(--lime)}
+@media(max-width:980px){.svl{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory}.svl li{flex:none;scroll-snap-align:start}.svl button{white-space:nowrap;border-radius:999px;padding:8px 14px}}
+.svd{padding:30px 32px}
+.svd .tp{display:flex;align-items:center;gap:16px}
+.svd .ti{width:62px;height:62px;border-radius:18px;background:var(--navy);color:var(--lime);display:grid;place-items:center;flex:none}
+.svd .ti .ic{width:30px;height:30px}
+.svd h3{font-size:clamp(22px,2.4vw,30px);line-height:1.35}
+.svd .one{color:var(--muted);font-size:16.5px;margin-top:4px}
+.svd .lbl{font-family:var(--fh);font-size:15px;color:var(--navy);margin-top:24px;display:flex;gap:10px;align-items:center}
+.svd .lbl:after{content:"";flex:1;height:1px;background:#e3e9f4}
+.svd .how{font-size:16.5px;line-height:2;margin-top:8px;color:#2c3c5e}
+.ars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ars div{border:1px solid #e3e9f4;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;animation:rise .35s var(--e-out) both}
+.ars div:nth-child(2){animation-delay:.05s}.ars div:nth-child(3){animation-delay:.1s}.ars div:nth-child(4){animation-delay:.15s}
+.ars b{width:28px;height:28px;border-radius:9px;background:#eef3fb;color:var(--lblue);display:grid;place-items:center;font-size:13px;flex:none}
+@media(max-width:560px){.ars{grid-template-columns:1fr}.svd{padding:22px 18px}}
+.svd .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid #eef2f8}
+/* ===== proof ===== */
+.prf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+@media(max-width:860px){.prf{grid-template-columns:1fr 1fr}}
+.prf .card{padding:22px}
+.prf b{display:block;font-family:var(--fh);font-size:clamp(26px,3vw,38px);background:var(--tri);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prf span{color:var(--muted);font-size:14.5px}
+.prf-note{font-size:13px;color:var(--muted);margin-top:12px}
+.prf a.card{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px;transition:transform .2s var(--e-out),box-shadow .2s}
+.prf a.card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(13,27,58,.13)}
+.prf a.card em{font-style:normal;margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--bblue);display:inline-flex;gap:6px;align-items:center}
+.prf a.card em .ic{width:15px;height:15px}
+.prf b{direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+[dir=rtl] .prf b{text-align:right}
+.ehead{margin-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ehead h3{font-size:22px}.ehead p{color:var(--muted);font-size:14.5px;max-width:560px}
+/* ===== consult (one step) ===== */
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media(max-width:900px){.cons{grid-template-columns:1fr}}
+.cons h2{color:#fff}
+.cons .sub{color:#b8c8ea}
+.cons>div:first-child{max-width:460px}
+.ccard{background:#fff;color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.ccard label{font-weight:700;font-size:15px}
+.ccard textarea{width:100%;margin-top:8px;border:1.5px solid #dfe6f2;border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;resize:vertical;min-height:110px}
+.ccard textarea:focus{outline:none;border-color:var(--bblue);box-shadow:0 0 0 3px rgba(8,103,193,.15)}
+.ccard .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ccard .chips span{font-size:13.5px;color:var(--muted);align-self:center}
+.ccard .chips button{border:1px solid #d6e0f0;background:#fff;border-radius:999px;padding:5px 12px;font-size:13.5px;transition:all .2s}
+.ccard .chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.wab{width:100%;justify-content:center;margin-top:16px;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16.5px;text-decoration:none;transition:transform .12s,box-shadow .2s}
+.wab svg{width:22px;height:22px;fill:#fff}
+.wab:hover{box-shadow:0 10px 26px rgba(37,211,102,.4)}
+.ccard .priv{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
+
+/* v19 · hero: centred and clear; one strip of 50 examples; a fixed preview the visitor controls */
+.hero{min-height:auto;padding:128px 0 60px;display:block}
+.hero .wrap{text-align:center}
+.hero h1{font-size:clamp(34px,5vw,62px)}
+.hw{display:inline-block;animation:hwin .7s var(--e-out) both}
+@keyframes hwin{from{opacity:0;filter:blur(10px);transform:translateY(14px)}}
+.svt{margin:16px auto 0;font-size:16px;color:#b8c8ea;min-height:28px}
+.svt a{color:var(--lime);font-weight:800;text-decoration:none;border-bottom:1px dashed rgba(186,236,77,.45);padding-bottom:1px}
+.svt a:hover{border-bottom-style:solid}
+.svt .car{display:inline-block;width:2px;height:1em;background:var(--lime);vertical-align:-2px;margin-inline-start:2px;animation:blink 1s steps(1) infinite}
+.svt.fix .car{display:none}
+.box{margin:16px auto 0;max-width:760px}
+.bxh{display:flex;align-items:center;gap:10px;padding:8px 14px 2px;background:#0c1a40;border-radius:20px 20px 0 0;flex-wrap:wrap}
+.box form{border-radius:0 0 20px 20px;padding-top:4px}
+.aib{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--lime);background:rgba(186,236,77,.12);border:1px solid rgba(186,236,77,.35);border-radius:999px;padding:2px 11px 2px 9px;line-height:1.7;white-space:nowrap}
+.aib:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.bxm{font-size:12.5px;color:#8fa3cc}
+.vl{margin:12px auto 0;font-size:14.5px;line-height:1.85;color:#c3d2ef;max-width:680px}
+/* example strip */
+.exs{display:block;margin:34px auto 0;max-width:1100px}
+.exh{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.exh b{font-family:var(--fh);font-size:15px;color:#fff}
+.exc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.exc button{display:inline-flex;gap:6px;align-items:center;background:none;border:1px solid var(--line);color:#c9d7f2;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.exc button em{font-style:normal;font-size:11.5px;color:#8fa3cc}
+.exc button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+.exc button[aria-selected=true] em{color:var(--bblue)}
+.exc i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.exw{position:relative;display:flex;align-items:center;gap:8px}
+.exr{flex:1;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.exr::-webkit-scrollbar{display:none}
+.exl{display:flex;gap:8px;padding:6px 18px;width:max-content}
+.exl button{scroll-snap-align:center;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#dbe6ff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+.exl button:hover{border-color:rgba(255,255,255,.6)}
+.exl button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff;font-weight:800}
+.exl button i{width:7px;height:7px;border-radius:50%;flex:none}
+.exa{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;display:grid;place-items:center}
+.exa:hover{border-color:#fff}.exa .ic{width:16px;height:16px}
+.exa.pv0 .ic{transform:scaleX(-1)}[dir=rtl] .exa.pv0 .ic{transform:none}[dir=rtl] .exa.nx0 .ic{transform:scaleX(-1)}
+.k1{background:#bf9cf0}.k2{background:#7fb6f2}.k3{background:#8fdc6f}.k4{background:#e8c547}.k5{background:#ff9d94}
+/* fixed preview */
+.pv{max-width:1100px;margin:18px auto 0;text-align:start;background:linear-gradient(180deg,rgba(17,36,84,.85),rgba(9,22,56,.9));border:1px solid rgba(127,178,255,.25);border-radius:24px;padding:20px 22px;position:relative;overflow:hidden}
+.pv:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--tri)}
+.pvh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pvt{font-size:13px;font-weight:700;color:#c9d7f2}
+.pvn{margin-inline-start:auto;font-size:12.5px;color:#8fa3cc;font-variant-numeric:tabular-nums}
+.pvg{display:grid;grid-template-columns:1.05fr 1.2fr 1fr;gap:18px;margin-top:14px;align-items:start}
+.pvq{font-family:var(--fh);font-weight:700;font-size:19px;line-height:1.6;color:#fff;margin:0}
+.pvs{display:block;margin-top:10px;font-size:13px;color:#a9bbe0;line-height:1.7}
+.pvs a{color:var(--lime);font-weight:800;text-decoration:none}
+.pv small.lb{display:block;font-size:12px;font-weight:700;color:#8fa3cc;margin-bottom:7px}
+.pvr{display:grid;gap:6px}
+.pvr div{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(127,178,255,.16);border-radius:12px;padding:7px 10px;animation:hwin .4s var(--e-out) both;animation-delay:calc(var(--d)*90ms)}
+.pvr .lvi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(8,103,193,.25);color:#9fc6f5}.pvr .lvi .ic{width:16px;height:16px}
+.pvr [data-k=ai] .lvi{background:rgba(110,33,173,.3);color:#d0b3f5}.pvr [data-k=cy] .lvi{background:rgba(33,135,19,.28);color:#a9e48f}.pvr [data-k=sec] .lvi{background:rgba(186,236,77,.15);color:var(--lime)}
+.pvr b{font-size:13.5px;color:#fff;display:block;line-height:1.35}.pvr span.rn{font-size:11.5px;color:#a9bbe0;display:block}
+.pvr em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--navy);background:var(--lime);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pvm{display:flex;align-items:center;gap:12px}
+.pvm b{font-family:var(--fh);font-size:20px;color:#fff;white-space:nowrap}
+.pvm.b2 b{color:#ffc27a}.pvm.b3 b{color:#ff8f86}.pvm.b0 b,.pvm.b1 b{color:#b6ec8e}
+.lvtr{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.lvtr i{display:block;height:100%;width:0;border-radius:8px;transition:width .8s var(--e-out);background:linear-gradient(90deg,#4fb06d,#e8c547)}
+.pvm.b2 .lvtr i{background:linear-gradient(90deg,#4fb06d,#e8c547,#f08a4b)}.pvm.b3 .lvtr i{background:linear-gradient(90deg,#e8c547,#f08a4b,#ff5b5b)}
+.pvm span{font-size:12px;color:#a9bbe0;white-space:nowrap}
+.pvst{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.pvst li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#e3ecff}
+.pvst li b{width:20px;height:20px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:11px;flex:none}
+.pvf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid rgba(127,178,255,.14)}
+.pvf .go{padding:10px 16px}
+.lvo{background:none;border:0;color:#c9d7f2;font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:4px;padding:6px 2px}
+.lvo:hover{color:#fff}
+.out{max-width:1100px;margin:22px auto 0}
+@media(max-width:900px){.pvg{grid-template-columns:1fr}.exa{display:none}}
+@media(max-width:560px){.hero{padding-top:108px}.pv{padding:16px 14px}.pvq{font-size:17px}}
+
+/* v20 · main services as tabs, ten real situations under each; AI made visible */
+.aib .ic{width:14px;height:14px}.aib:before{display:none}
+.sct{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.sct button{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#c9d7f2;border-radius:12px;padding:7px 12px;font-size:13.5px;font-weight:700;transition:all .2s}
+.sct button .ic{width:16px;height:16px;color:var(--lime)}
+.sct button:hover{border-color:rgba(255,255,255,.6);color:#fff}
+.sct button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+.sct button[aria-selected=true] .ic{color:var(--bblue)}
+.exl button em{font-style:normal;font-size:11.5px;font-weight:800;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);flex:none}
+.exl button[aria-pressed=true] em{background:var(--navy);color:var(--lime)}
+.pvab{margin:0;font-size:14.5px;line-height:1.8;color:#dbe6ff}
+.pvf a.go{text-decoration:none}
+.aip{display:flex;gap:16px;align-items:flex-start;max-width:560px;margin:0 auto;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-align:start}
+.aip>.ic{width:26px;height:26px;color:var(--lime);flex:none;animation:aipul 1s ease-in-out infinite alternate}
+@keyframes aipul{to{transform:scale(1.2);opacity:.6}}
+.aip ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.aip li{display:flex;gap:10px;align-items:center;color:#dbe6ff;font-size:14.5px;opacity:0;animation:aili .3s var(--e-out) forwards;animation-delay:calc(var(--d)*450ms)}
+.aip li i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lime);border-top-color:transparent;animation:aisp .7s linear infinite}
+@keyframes aili{to{opacity:1}}@keyframes aisp{to{transform:rotate(360deg)}}
+@media(max-width:560px){.sct{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.sct button{white-space:nowrap}}
+</style>
+</head>
+<body>
+
+<main id="main">
+ <section class="hero" id="sim"><div class="wrap">
+  <div class="ey" id="hEy"></div>
+  <h1 id="hH"></h1>
+  <p class="lead" id="hP"></p>
+  <div class="modes" role="group" id="modes"><button type="button" data-mode="sim" aria-pressed="true"></button><button type="button" data-mode="drill" aria-pressed="false"></button></div>
+  <p class="svt"><span id="svtL"></span> <a id="svtA" href="services.html"><b id="svtT"></b><i class="car"></i></a></p>
+  <div id="mSim">
+   <div class="box"><div class="bxh"><span class="aib" id="aiB"></span><span class="bxm" id="bxM"></span></div><form id="f"><input id="q" autocomplete="off"><button class="go" type="submit"><span id="goL"></span><svg class="ic dir"><use href="#i-arrow"/></svg></button></form></div>
+   <p class="vl" id="vl"></p>
+   <div class="exs" id="exs"></div>
+   <div class="pv" id="live"></div>
+  </div>
+  <div id="mDrill" class="crisis" hidden></div>
+  <div class="out" id="out" aria-live="polite"></div>
+ </div></section>
+
+ <section class="sec dark" id="expertise"><div class="wrap">
+  <div class="ey" id="xEy"></div><h2 id="xH"></h2><p class="sub" id="xP"></p>
+  <div class="stabs" id="stabs" role="group"></div>
+  <div class="fac"><div class="fside" id="fside"></div>
+   <div class="floor"><div class="ctl"><button type="button" id="play"></button><button type="button" id="rst"></button><span class="now" id="now"></span></div>
+    <div class="line"><div class="belt" id="belt"></div><div class="pkg" id="pkg">●</div><div class="sts" id="sts"></div></div>
+    <div class="stpane" id="stpane" aria-live="polite"></div></div></div>
+ </div></section>
+
+ <section class="sec" id="services"><div class="wrap">
+  <div class="ey b" id="sEy"></div><h2 id="sH"></h2><p class="sub" id="sP"></p>
+  <div class="svx"><ul class="svl" id="svl"></ul><article class="card top svd" id="svd" aria-live="polite"></article></div>
+ </div></section>
+
+ <section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="ey b" id="pEy"></div><h2 id="pH"></h2>
+  <div class="prf" id="prf"></div><p class="prf-note" id="pN"></p>
+  <div class="ehead"><h3 id="eH"></h3><p id="eP"></p></div><div class="ents" data-ents id="ents"></div>
+ </div></section>
+
+ <section class="sec dark" id="contact"><div class="wrap cons">
+  <div><div class="ey" id="cEy"></div><h2 id="cH"></h2><p class="sub" id="cP"></p></div>
+  <div class="ccard"><label for="ct" id="cL"></label><textarea id="ct"></textarea><div class="chips" id="cs"></div><a class="wab" id="wab" target="_blank" rel="noopener"></a><p class="priv" id="cPr"></p></div>
+ </div></section>
+</main>
+<script src="engine.js"></script>
+<script src="scenarios.js"></script>
+<script src="drill.js"></script>
+<script src="svc-data.js"></script>
+<script src="profile-data.js"></script>
+<script src="site.js"></script>
+<script>
+const H = {
+ ar: { ey: "ديجتال بزنس هاوس · شركة سعودية", h: "قبل أن تتخذ القرار، <em>اختبره هنا</em>", p: "اكتب قرارًا تفكر فيه، وسنوضح لك ما تطلبه الأنظمة السعودية، ومستوى المخاطرة، والخطوات قبل البدء.",
+  mSim: "اختبر قرارك", mDrill: "اختبر أزمة مفاجئة", aiB: "تحليل بالذكاء الاصطناعي", aiSteps: ["يقرأ قرارك ويفهم سياقه", "يطابقه مع نصوص الأنظمة السعودية", "يقيس المخاطرة ويحدد الخطوات"], scH: "مواقف حقيقية من السوق السعودي", scSvc: "اختر الخدمة", pvAbout: "ما تقدمه هذه الخدمة", pvAreas: "مجالات العمل", pvAsk: "اسألنا عن هذا الموقف", bxM: "النتيجة خلال ثوانٍ، دون تسجيل", vl: "أداة تحليل تعمل بالذكاء الاصطناعي، تطابق قرارك مع نصوص الأنظمة السعودية الرسمية، وتقيس مستوى المخاطرة، وتحدد خطوات البدء، وفق منهجية فريقنا المتخصص في الحوكمة والامتثال.", exH: n => `${n} مثالًا جاهزًا`, svtL: "نساعدك في", pvT: "هذا ما يظهر لك عند تحليل قرارك", pvN: (i, n) => `مثال ${i} من ${n}`, pvS: "الخدمة المرتبطة", prevE: "المثال السابق", nextE: "المثال التالي", lvL: "مثال جاهز", lvReq: "المتطلبات النظامية", lvRisk: "مستوى المخاطرة", lvSt: "أول الخطوات", lvMore: n => `و${n} خطوات أخرى في التحليل الكامل`, lvTry: "حلّل قرارك أنت", lvOpen: "افتح التحليل كاملًا", of16: "من 16", req: n => n === 1 ? "متطلب واحد" : n === 2 ? "متطلبان" : n <= 10 ? `${n} متطلبات` : `${n} متطلبًا`, pause: "إيقاف العرض", play: "تشغيل العرض", exCats: ["الكل", "الذكاء الاصطناعي", "البيانات والسحابة", "الأمن السيبراني", "المصارف والمدفوعات", "الرعاية الصحية"], ph: "اكتب القرار الذي تفكر فيه، مثل إطلاق خدمة أو نقل بيانات", phS: "اكتب قرارك هنا", go: "حلّل قراري", exL: "جرّب مثالًا:",
+  ex: ["مساعد بالذكاء الاصطناعي يرد على العملاء خلال 3 أشهر", "السماح للموظفين باستخدام أدوات الذكاء الاصطناعي العامة مع بيانات الشركة والعملاء", "وكيل ذكاء اصطناعي يرد على العملاء وينفذ طلباتهم في أنظمتنا", "استخدام الذكاء الاصطناعي لتقييم المتقدمين للوظائف", "تشغيل نموذج لغوي داخل المملكة يجيب الموظفين من مستندات الشركة الداخلية", "تسجيل مكالمات خدمة العملاء وتلخيصها بالذكاء الاصطناعي لدى مزود خارجي", "استخدام الذكاء الاصطناعي لتحليل شكاوى العملاء وتصنيفها", "تسعير المنتجات لكل عميل بالذكاء الاصطناعي حسب سلوكه", "مساعد ذكي يجيب الموظفين عن الإجازات والرواتب من بيانات الموارد البشرية", "استخدام أداة ذكاء اصطناعي سحابية لكتابة رسائل تسويقية مخصصة لكل عميل", "نقل بيانات المرضى إلى منصة سحابية خارج المملكة", "مشاركة بيانات العملاء مع شريك تسويق", "نقل الأنظمة الحيوية وبيانات العملاء إلى منصة سحابية", "اشتراك في نظام CRM سحابي لإدارة بيانات العملاء والمبيعات", "ربط النظام بمنصة حكومية لتبادل بيانات المستفيدين", "تحليل بيانات العملاء وسجل مشترياتهم لاقتراح منتجات إضافية", "تخزين النسخ الاحتياطية لبيانات العملاء لدى مزود سحابي خارجي", "نقل بيانات الموظفين ورواتبهم إلى نظام موارد بشرية سحابي", "إطلاق تطبيق جوال يجمع موقع العملاء وأرقام الجوال", "ربط نظام ERP بأنظمة الموردين وتبادل بيانات الطلبات", "منح مورد خارجي دخولًا عن بعد إلى أنظمة فيها بيانات العملاء", "إسناد مراقبة الأمن السيبراني لمزود خارجي يصل إلى سجلات الأنظمة", "السماح للموظفين بالدخول إلى أنظمة الشركة من أجهزتهم الشخصية", "تركيب كاميرات مراقبة بالذكاء الاصطناعي تتعرف على وجوه الموظفين والزوار", "نظام دخول بالبصمة للموظفين مربوط بنظام الحضور", "ربط أنظمة التحكم في المنشأة بالشبكة ومنح المزود دخولًا عن بعد", "إطلاق بوابة إلكترونية على منصة سحابية يسجل فيها العملاء ببياناتهم وهويتهم", "إسناد الدعم الفني لمزود خارجي يصل إلى أجهزة الموظفين وبياناتهم", "إطلاق محفظة رقمية تحفظ بيانات العملاء ومدفوعاتهم", "استخدام الذكاء الاصطناعي لكشف الاحتيال في معاملات العملاء", "ترحيل بيانات العملاء إلى نظام مصرفي أساسي جديد", "استخدام الذكاء الاصطناعي في تقييم ائتمان العملاء وقبول طلبات التمويل أو رفضها", "إطلاق خدمة تمويل اشتر الآن وادفع لاحقًا للعملاء", "مشاركة بيانات حسابات العملاء مع شركات تقنية مالية عبر المصرفية المفتوحة", "فتح حسابات بنكية عن بعد بالتحقق من هوية العملاء بالوجه", "مساعد ذكي داخل تطبيق البنك يجيب العملاء عن حساباتهم", "ربط المتجر ببوابة مدفوعات لدى مزود خارجي", "نظام لمراقبة معاملات العملاء لمكافحة غسل الأموال لدى مزود سحابي", "تشغيل عيادة افتراضية للاستشارات الطبية عن بعد", "استخدام الذكاء الاصطناعي لقراءة صور الأشعة ومساعدة الأطباء", "ربط أنظمة المستشفى بملف طبي إلكتروني موحد للمرضى", "متابعة المرضى في المنزل بأجهزة قابلة للارتداء ترسل بياناتهم إلى منصة سحابية", "تطبيق للمستشفى يحجز فيه المرضى مواعيدهم ويطلعون على نتائجهم", "ربط نظام المستشفى بشركات التأمين لتبادل بيانات المرضى والمطالبات", "مساعد بالذكاء الاصطناعي يرد على أسئلة المرضى في موقع المستشفى", "استخدام بيانات المرضى في دراسات بحثية مع جامعة", "نقل نظام معلومات المستشفى إلى منصة سحابية", "ربط الأجهزة الطبية بشبكة المستشفى ومنح المورد دخولًا عن بعد للصيانة", "إطلاق صيدلية إلكترونية توصل الأدوية للمرضى بوصفاتهم", "مساعد بالذكاء الاصطناعي يرد على المواطنين في جهة حكومية"],
+  exT: [["مساعد ذكي يرد على عملائك", 1], ["الموظفون يستخدمون أدوات ذكاء اصطناعي عامة", 1], ["وكيل ذكي ينفذ طلبات العملاء في أنظمتك", 1], ["فرز المتقدمين للوظائف بالذكاء الاصطناعي", 1], ["نموذج لغوي داخلي على مستندات الشركة", 1], ["تلخيص مكالمات خدمة العملاء بالذكاء الاصطناعي", 1], ["تحليل مشاعر العملاء من الشكاوى", 1], ["تسعير ديناميكي بالذكاء الاصطناعي", 1], ["مساعد ذكي لموظفي الموارد البشرية", 1], ["توليد محتوى تسويقي بالذكاء الاصطناعي", 1], ["بيانات المرضى على سحابة خارج المملكة", 2], ["مشاركة بيانات العملاء مع شريك تسويق", 2], ["نقل أنظمتك الحيوية إلى السحابة", 2], ["نظام CRM سحابي لإدارة العملاء", 2], ["ربط أنظمتك بمنصة حكومية", 2], ["تحليل بيانات العملاء لبيع منتجات إضافية", 2], ["تخزين النسخ الاحتياطية لدى مزود خارجي", 2], ["نظام موارد بشرية سحابي", 2], ["تطبيق جوال يجمع موقع المستخدمين", 2], ["ربط نظام ERP بأنظمة الموردين", 2], ["دخول مورد خارجي إلى أنظمتك عن بعد", 3], ["مركز عمليات أمنية لدى مزود خارجي", 3], ["العمل عن بعد بأجهزة الموظفين الشخصية", 3], ["كاميرات بتحليل ذكي للوجوه", 3], ["دخول بالبصمة لمبانيك", 3], ["ربط أنظمة التشغيل الصناعية بالشبكة", 3], ["إطلاق بوابة إلكترونية للعملاء", 3], ["إسناد خدمة الدعم الفني لطرف ثالث", 3], ["إطلاق محفظة رقمية للمدفوعات", 4], ["كشف الاحتيال في المعاملات بالذكاء الاصطناعي", 4], ["الانتقال إلى نظام مصرفي أساسي جديد", 4], ["تقييم الائتمان بالذكاء الاصطناعي", 4], ["خدمة اشتر الآن وادفع لاحقًا", 4], ["مشاركة بيانات العملاء عبر المصرفية المفتوحة", 4], ["التحقق من هوية العملاء عن بعد", 4], ["مساعد ذكي داخل تطبيق البنك", 4], ["بوابة دفع لدى مزود خارجي", 4], ["مراقبة المعاملات لمكافحة غسل الأموال", 4], ["عيادة افتراضية للاستشارات عن بعد", 5], ["قراءة الأشعة بالذكاء الاصطناعي", 5], ["ملف طبي إلكتروني موحد", 5], ["أجهزة قابلة للارتداء لمتابعة المرضى", 5], ["حجز المواعيد عبر تطبيق المستشفى", 5], ["مشاركة بيانات المرضى مع شركات التأمين", 5], ["مساعد ذكي يجيب أسئلة المرضى", 5], ["بيانات المرضى لأغراض البحث", 5], ["نظام معلومات مستشفى سحابي", 5], ["أجهزة طبية متصلة بالشبكة", 5], ["الصيدلية الإلكترونية والتوصيل", 5], ["مساعد ذكي يرد على المواطنين", 1]],
+  risk: "مستوى المخاطرة", why: "السبب", steps: "الخطوات قبل البدء", svc: "الخدمة الأقرب لقرارك:", askWa: "ناقش قرارك معنا عبر واتساب", again: "جرّب قرارًا آخر", disc: "نتيجة استرشادية مبنية على الأنظمة الرسمية، وليست استشارة قانونية.",
+  dIntro: "في الساعة الأولى من هجوم إلكتروني، كل قرار يغيّر النتيجة. عِش قصة قصيرة من 4 قرارات، واعرف ما الذي يحتاجه فريقك قبل أن يحدث ذلك فعلًا.",
+  dWhy: [["4", "قرارات في دقيقتين"], ["72", "ساعة مهلة الإبلاغ عن تسرب قد يضر أصحاب البيانات"], ["1", "تقرير بما يحتاج إلى تحسين"]], dStart: "ابدأ المحاكاة", dStep: "القرار", of: "من", dNext: "القرار التالي", dRes: "نتيجتك", dGood: "قرارات في مكانها", dGaps: "ما يحتاجه فريقك:", dNo: "تصرفت بشكل جيد، ولم تظهر نقاط تحتاج إلى تحسين كبير.", dAsk: "اطلب جلسة جاهزية عبر واتساب", dAgain: "أعد المحاكاة", dDisc: "قصة افتراضية للتعلّم، وليست تقييمًا رسميًا ولا استشارة قانونية.", tOut: "انتهى الوقت قبل أن تختار. في الأزمات الحقيقية، التأخير له أثر أيضًا.",
+  xEy: "مجالات الخبرة", xH: "فهم عميق لبيئات مؤسسية معقدة", xP: "اختر قطاعك ثم خدمة، وشاهد كيف تمر على مراحل منهج العمل حتى تتحول إلى أثر.",
+  sectors: [["المصارف والخدمات المالية", "الأنظمة المصرفية، المدفوعات والخدمات المالية الرقمية، الحوكمة والامتثال."], ["الرعاية الصحية والتقنيات الطبية", "تخطيط وتجهيز المنشآت والمعدات الطبية وتكامل الأنظمة والجاهزية التشغيلية."], ["التقنية والبنية التحتية", "مراكز البيانات والحوسبة السحابية وأنظمة المؤسسات والتكامل."]],
+  pickSvc: "اختر خدمة", play: "▶ تشغيل", pause: "❚❚ إيقاف", rst: "↺ من البداية", st: "المرحلة", outT: "الأثر: مجالات العمل في هذه الخدمة",
+  stages: [["الفهم", "نحلل احتياجات المؤسسة وأهدافها وتحدياتها ونحدد النتيجة المطلوبة."], ["التصميم", "نصمم الحل ونموذج التشغيل وخريطة الطريق وأولويات التنفيذ."], ["التنفيذ", "ندير تنفيذ الحلول والتكامل، مع متابعة الجودة والمخاطر والجاهزية."], ["التمكين", "ننقل المعرفة ونبني القدرات وندعم التحسين المستمر."]],
+  sEy: "ما نقدمه", sH: "خبرة تمتد من القرار إلى التنفيذ", sP: "نبدأ بفهم احتياجات المؤسسة والنتائج التي تسعى إليها، ثم نصمم الحل ونختار نموذج التنفيذ والتقنيات المناسبة.", how: "كيف نساعد", areas: "مجالات العمل", more: "صفحة الخدمة", askS: "اطلب هذه الخدمة عبر واتساب", sN: "الخدمة",
+  pEy: "خبرات تراكمية", pH: "خبرات قيادية وتنفيذية في مؤسسات ومشروعات معقدة",
+  prf: [["5", "قيادات في مجلس الإدارة والإدارة التنفيذية"], ["1,650", "سريرًا في مستشفيات ضمن خبرات الفريق"], ["9", "مؤسسات مصرفية ومالية عمل بها فريق القيادة"], ["3", "بيئات تنظيمية: السعودية، والخليج، والأردن"]],
+  pN: "هذه خبرات أفراد فريق القيادة، ولا تعني أن جميع المشروعات المذكورة نفذتها ديجتال بزنس هاوس.", pMore: "التفاصيل", eH: "جهات ضمن خبرات الفريق والشركاء", eP: "بنوك ومستشفيات عمل فيها فريق القيادة، وشركاء نتعاون معهم.",
+  cEy: "الخطوة التالية", cH: "لديك قرار أو مشروع؟ ناقشه معنا", cP: "تواصل معنا لمناقشة احتياجات مؤسستك والخطوة التالية.", cL: "اكتب موضوعك باختصار", cPh: "مثال: نريد تقييم نظام مصرفي أساسي جديد", cS: "قطاعك (اختياري):", wab: "أرسل عبر واتساب", cPr: "يفتح واتساب ورسالتك مكتوبة، ولا يحفظ الموقع أي بيانات.", hi: "مرحبًا ديجتال بزنس هاوس، أرغب في طلب استشارة بشأن خدماتكم.", kS: "القطاع", kT: "الموضوع", skip: "تخطّ" },
+ en: { ey: "Digital Business House · Saudi company", h: "Before you decide, <em>test it here</em>", p: "Type a decision you are considering, and we'll show what Saudi regulations require, the level of risk, and the steps before you start.",
+  mSim: "Test your decision", mDrill: "Test a sudden crisis", aiB: "AI-powered analysis", aiSteps: ["Reading your decision and its context", "Matching it with Saudi regulatory texts", "Measuring risk and setting the steps"], scH: "Real situations from the Saudi market", scSvc: "Pick a service", pvAbout: "What this service covers", pvAreas: "Areas of work", pvAsk: "Ask us about this situation", bxM: "Results in seconds, no sign-up", vl: "An AI-powered analysis tool that matches your decision with the official texts of Saudi regulations, measures the risk level and sets out the first steps, following our governance and compliance team's methodology.", exH: n => `${n} ready examples`, svtL: "We help you with", pvT: "This is what you see when you analyze your decision", pvN: (i, n) => `Example ${i} of ${n}`, pvS: "Related service", prevE: "Previous example", nextE: "Next example", lvL: "Ready example", lvReq: "Regulatory requirements", lvRisk: "Risk level", lvSt: "First steps", lvMore: n => `and ${n} more steps in the full analysis`, lvTry: "Analyze your own decision", lvOpen: "Open the full analysis", of16: "of 16", req: n => n === 1 ? "1 requirement" : `${n} requirements`, pause: "Pause the demo", play: "Play the demo", exCats: ["All", "AI", "Data & cloud", "Cybersecurity", "Banking & payments", "Healthcare"], ph: "Type the decision you are considering, like a launch or a data move", phS: "Type your decision", go: "Analyze my decision", exL: "Try an example:",
+  ex: ["An AI assistant answering customers within 3 months", "Letting employees use public AI tools with company and customer data", "An AI agent that answers customers and executes their requests in our systems", "Using AI to assess job applicants for hiring", "Running an LLM inside the kingdom that answers employees from internal company documents", "Recording customer service calls and summarizing them with AI at a cloud provider", "Using AI to analyze and classify customer complaints", "AI pricing for each customer based on their behavior", "An AI assistant answering employee questions on leave and payroll from HR data", "Using a cloud AI tool to write personalized marketing messages for each customer", "Moving patient data to a cloud platform outside the kingdom", "Sharing customer data with a marketing partner", "Moving critical systems and customer data to a cloud platform", "Subscribing to a cloud CRM to manage customer and sales data", "Integrating our system with a government platform to exchange user data", "Analyzing customer data and purchase history to suggest more products", "Storing customer data backups at an external cloud provider", "Moving employee and payroll data to a cloud HR system", "Launching a mobile app that collects customer location and phone numbers", "Integrating our ERP with supplier systems to exchange order data", "Giving a vendor remote access to systems that hold customer data", "Outsourcing cybersecurity monitoring to a provider with access to system logs", "Letting employees access company systems from their personal devices", "Installing AI cameras that recognize employee and visitor faces", "A fingerprint entry system for employees connected to the attendance system", "Connecting facility control systems to the network with vendor remote access", "Launching a portal on a cloud platform where customers register with their personal and ID data", "Outsourcing IT support to a provider with access to employee devices and data", "Launching a digital wallet that stores customer data and payments", "Using AI to detect fraud in customer transactions at the bank", "Migrating customer data to a new core banking system", "Using AI for customer credit scoring to approve or reject lending requests", "Launching a buy now, pay later lending service for customers", "Sharing customer account data with fintech companies through open banking", "Opening bank accounts remotely by verifying customer identity with face matching", "An AI assistant inside the banking app answering customers about their accounts", "Connecting the store to a payment gateway at an external provider", "A cloud system monitoring customer transactions for anti-money laundering at the bank", "Running a virtual clinic for remote medical consultations with patients", "Using AI to read patient X-ray images and support doctors", "Integrating hospital systems with a unified electronic health record for patients", "Monitoring patients at home with wearables that send their data to a cloud platform", "A hospital app where patients book appointments and view their results", "Connecting the hospital system with insurers to exchange patient and claims data", "An AI assistant answering patient questions on the hospital website", "Using patient data in research studies with a university", "Moving the hospital information system to a cloud platform", "Connecting medical devices to the hospital network with vendor remote access for maintenance", "Launching an online pharmacy delivering medicines to patients with their prescriptions", "An AI assistant answering citizens for a government ministry"],
+  exT: [["An AI assistant for your customers", 1], ["Employees using public AI tools", 1], ["An AI agent acting in your systems", 1], ["AI for screening job applicants", 1], ["An internal language model on company documents", 1], ["AI summaries of customer service calls", 1], ["Analyzing customer complaints with AI", 1], ["AI dynamic pricing", 1], ["An AI assistant for HR questions", 1], ["AI-generated marketing content", 1], ["Patient data in a cloud outside the Kingdom", 2], ["Sharing customer data with a marketing partner", 2], ["Moving critical systems to the cloud", 2], ["A cloud CRM for customer management", 2], ["Connecting your systems to a government platform", 2], ["Analyzing customer data to upsell", 2], ["Backups at an external provider", 2], ["A cloud HR system", 2], ["A mobile app collecting user location", 2], ["Connecting your ERP to suppliers", 2], ["Vendor remote access to your systems", 3], ["An outsourced security operations center", 3], ["Remote work on personal devices", 3], ["Cameras with face recognition", 3], ["Fingerprint access to your buildings", 3], ["Connecting industrial control systems", 3], ["Launching a customer portal", 3], ["Outsourcing IT support to a third party", 3], ["Launching a digital wallet", 4], ["AI fraud detection in transactions", 4], ["Moving to a new core banking system", 4], ["AI credit scoring", 4], ["A buy now, pay later service", 4], ["Sharing customer data through open banking", 4], ["Remote customer identity verification", 4], ["An AI assistant inside the banking app", 4], ["A payment gateway at an external provider", 4], ["Transaction monitoring for anti-money laundering", 4], ["A virtual clinic for remote consultations", 5], ["AI reading of X-ray images", 5], ["A unified electronic health record", 5], ["Wearables for remote patient monitoring", 5], ["Appointment booking in the hospital app", 5], ["Sharing patient data with insurers", 5], ["An AI assistant answering patients", 5], ["Patient data for research", 5], ["A cloud hospital information system", 5], ["Networked medical devices", 5], ["An online pharmacy with delivery", 5], ["An AI assistant answering citizens", 1]],
+  risk: "Risk level", why: "Why", steps: "Steps before you start", svc: "Closest service to your decision:", askWa: "Discuss your decision with us on WhatsApp", again: "Try another decision", disc: "Guidance based on official regulations; not legal advice.",
+  dIntro: "In the first hour of a cyberattack, every decision changes the outcome. Live a short story of 4 decisions, and see what your team needs before it happens for real.",
+  dWhy: [["4", "decisions in two minutes"], ["72", "hours to notify a breach that may harm data subjects"], ["1", "report of what to improve"]], dStart: "Start the simulation", dStep: "Decision", of: "of", dNext: "Next decision", dRes: "Your result", dGood: "decisions on target", dGaps: "What your team needs:", dNo: "You handled it well, and nothing major needs improving.", dAsk: "Request a readiness session on WhatsApp", dAgain: "Run it again", dDisc: "A fictional story for learning; not an official assessment or legal advice.", tOut: "Time ran out before you chose. In a real crisis, delay has an impact too.",
+  xEy: "Areas of expertise", xH: "Experience in complex environments", xP: "Pick your sector and a service, and watch it pass through each stage of our approach until it becomes impact.",
+  sectors: [["Banking & financial services", "Core banking systems, payments, digital financial services, governance, and compliance."], ["Healthcare & medical technology", "Healthcare facility and equipment planning, systems integration, and operational readiness."], ["Technology & infrastructure", "Data centers, cloud environments, enterprise systems, and integration."]],
+  pickSvc: "Pick a service", play: "▶ Play", pause: "❚❚ Pause", rst: "↺ Restart", st: "Stage", outT: "Impact: areas of work in this service",
+  stages: [["Understand", "We examine needs, goals, challenges, and the outcome to achieve."], ["Design", "We shape the solution, operating model, roadmap, and delivery priorities."], ["Deliver", "We manage implementation and integration while tracking quality, risk, and readiness."], ["Enable", "We transfer knowledge, build capabilities, and support continuous improvement."]],
+  sEy: "What we do", sH: "Expertise from decision to delivery", sP: "We begin with the outcomes an organization needs, then shape the solution, delivery model, and appropriate technology.", how: "How we help", areas: "Areas of work", more: "Service page", askS: "Request this service on WhatsApp", sN: "Service",
+  pEy: "Accumulated experience", pH: "Leadership and delivery experience in complex organizations and projects",
+  prf: [["5", "leaders on the board and executive team"], ["1,650", "beds in hospitals within the team's experience"], ["9", "banks and financial institutions the leadership worked at"], ["3", "regulatory environments: Saudi Arabia, the GCC, Jordan"]],
+  pN: "This is the individual experience of the leadership team; it does not mean every referenced project was delivered by Digital Business House.", pMore: "Details", eH: "Organizations within the team's experience, and partners", eP: "Banks and hospitals where the leadership team worked, and partners we collaborate with.",
+  cEy: "Next step", cH: "Have a decision or a project? Discuss it with us", cP: "Get in touch to discuss your organization’s needs and next steps.", cL: "Write your topic briefly", cPh: "Example: we want to evaluate a new core banking system", cS: "Your sector (optional):", wab: "Send on WhatsApp", cPr: "Opens WhatsApp with your message written; the site stores nothing.", hi: "Hello Digital Business House, I would like to request a consultation about your services.", kS: "Sector", kT: "Topic", skip: "Skip" }
+};
+const SEC_SVC = [[2, 0, 5, 1], [0, 5, 4, 6], [3, 5, 2, 1]];
+const SICO = ["i-trend", "i-chip", "i-shield", "i-server", "i-lock", "i-grid", "i-cap"], XICO = ["i-bank", "i-health", "i-server"], STI = ["i-eye", "i-pen", "i-gear", "i-up"];
+const NOTES = { ar: ["الواجهة في النص زي ما هي، بالألوان الأصلية، ومن غير شاشة بداية أو انتقالات بين الصفحات.", "الخانة عليها شارة «تحليل بالذكاء الاصطناعي»، ولما الزائر يضغط تحليل بتظهر خطوات المعالجة ثانية ونص قبل التقرير.", "«مثال جاهز» بقى: الخدمات الرئيسية فوق، وتحت كل خدمة 10 مواقف. الزائر هو اللي بيختار، ومفيش حاجة بتتغير لوحدها.", "الـ70 موقف مأخوذين من أسئلة واستفسارات منشورة فعلًا عن السوق السعودي، ومعاد صياغتها بس. المصادر: الأسئلة الشائعة عن نظام حماية البيانات الشخصية (TCSA)، مقالات التميمي عن البيانات وضوابط الهيئة الوطنية للأمن السيبراني، أسئلة الفوترة الإلكترونية المرحلة الثانية (ClearTax)، تقرير قيود للمنشآت 2026، Morgan Lewis عن الامتثال السحابي، Gowling عن إطار مخاطر الذكاء الاصطناعي، استطلاع SAP وYouGov 2026، دليل التحول الرقمي من منشآت، نظام كاميرات المراقبة (سعوديبيديا)، دليل هدف (LearnSignal)، إطار استمرارية الأعمال من ساما، إرشادات سدايا للذكاء الاصطناعي التوليدي.", "لما المحرك ميلاقيش نص نظامي مطابق للموقف، المعاينة بتعرض الخدمة المرتبطة ومجالاتها وزرار واتساب، من غير ما نخترع متطلبات.", "ربط كل موقف بخدمة اجتهاد مني محتاج موافقة الفريق.", "قسم الجهات بقى سلايدر صغير، وكل الشعارات على خلفية بيضاء بنفس المقاس. شعار الإنماء وروشن نسخة بلون واحد من الشعار الرسمي عشان تبان على الأبيض. الجهات اللي لسه شعارها الرسمي مش عندنا اسمها مكتوب مكانه."], en: ["The hero stays centred, in the original colours, with no splash or page transitions.", "The box carries an \"AI-powered analysis\" badge and shows a short processing step before the report.", "Ready examples now list the main services, with 10 scenarios under each. The visitor chooses; nothing rotates on its own.", "The 70 scenarios are rephrased from questions published about the Saudi market (sources listed in the Arabic notes).", "When no regulatory text matches, the preview shows the related service and a WhatsApp link instead of invented requirements.", "Linking each scenario to a service is my proposal and needs the team's approval.", "The entities section is a small slider; every logo sits on the same white tile. Alinma and ROSHN use single-colour versions of their official marks so they show on white."] };
+const $ = id => document.getElementById(id), E = DBH.esc;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mode = "sim", last = null, sec = 0, svc = null, stg = -1, timer = null, playing = true, cur = 0, csec = -1;
+try { const s = sessionStorage.getItem("dbh-sector"); if (s !== null && +s >= 0) sec = +s; } catch (e) {}
+const SPR = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7"/><path d="M15 9h5v5"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4"/><path d="M5 9v9h14V9"/><circle cx="12" cy="13" r="2.5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="8.5" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16"/><path d="M4 7l-2.5 6a3 3 0 0 0 5 0zM20 7l-2.5 6a3 3 0 0 0 5 0z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M5 21h14"/></symbol></svg>`;
+document.body.insertAdjacentHTML("afterbegin", SPR);
+
+// ---------- related service for a decision ----------
+function svcFor(r) { const f = r.f || {}; if (f.ai) return 1; if (f.cloud && !f.personal) return 3; if (f.personal || f.sens || f.health) return 2; if (f.integrate) return 5; return 0; }
+function report(text) {
+ const t = H[DBH.lang], S = SVC[DBH.lang].s, r = SIM.analyze(text, DBH.lang); last = text;
+ if (r.empty) { $("out").innerHTML = `<div class="rep"><p>${E(r.head)}</p></div>`; return; }
+ const k = svcFor(r), b = Math.min(3, r.risk.bandI || 0);
+ const msg = `${t.hi}\n${t.kT}: ${text}\n${t.risk}: ${r.risk.band}`;
+ $("out").innerHTML = `<div class="rep"><div class="rh"><div><span class="q">«${E(text)}»</span><h3>${E(r.head)}</h3><p style="color:var(--muted)">${E(r.headSub)}</p></div>
+  <div class="risk b${b}"><small>${t.risk}</small><b>${E(r.risk.band)}</b><div class="tr"><i style="width:0" data-w="${r.risk.score / 16 * 100}"></i></div><small>${t.why}: ${E((r.risk.reasons || []).join("، "))}</small></div></div>
+  <b style="display:block;margin-top:18px;font-family:var(--fh)">${t.steps}</b><ol class="stl">${r.steps.map(s => `<li><span>${E(s[0])}<small>${E(s[1])}</small></span></li>`).join("")}</ol>
+  <div class="ra"><a class="wab" style="width:auto;margin:0;padding:12px 18px" target="_blank" rel="noopener" href="${DBH.wa(msg)}"><svg viewBox="0 0 24 24"><path d="${DBH.BRAND.whatsapp}"/></svg>${t.askWa}</a><button class="ghost" type="button" data-again>${t.again}</button><span class="svch">${t.svc} <a href="services.html#${S[k][0]}" data-go>${E(S[k][1])}</a></span></div><p class="disc">${t.disc}</p></div>`;
+ requestAnimationFrame(() => document.querySelectorAll("[data-w]").forEach(i => i.style.width = i.dataset.w + "%"));
+ try { sessionStorage.setItem("dbh-last", text); } catch (e) {}
+ $("ct").value = text; svtFix(k);
+}
+
+// ---------- crisis (inside hero) ----------
+const DS = { i: -1, pick: null, good: 0, gaps: [], left: 45, iv: null };
+function drillIntro() { const t = H[DBH.lang]; $("mDrill").innerHTML = `<p>${E(t.dIntro)}</p><div class="why">${t.dWhy.map(w => `<div><b>${w[0]}</b>${E(w[1])}</div>`).join("")}</div><button class="go" type="button" data-dstart>${t.dStart}</button>`; }
+function drill() {
+ const t = H[DBH.lang], L = DBH.lang, R = DRILL.rounds; clearInterval(DS.iv);
+ if (DS.i < 0) { $("out").innerHTML = ""; return; }
+ if (DS.i >= R.length) {
+  const pct = Math.round(DS.good / R.length * 100), gaps = DS.gaps.map(g => L === "en" ? (DRILL.gapsEn[g] || g) : g);
+  const msg = `${t.hi}\n${t.kT}: ${t.mDrill} · ${t.dRes} ${DS.good}/${R.length}`;
+  $("out").innerHTML = `<div class="rep dq"><div class="score"><div class="ring" style="--v:${pct}"><b>${DS.good}/${R.length}</b></div><div><h3 style="font-size:22px">${t.dRes}: ${DS.good} ${t.dGood}</h3><p class="disc" style="margin:0">${t.dDisc}</p></div></div>
+   ${gaps.length ? `<b style="display:block;margin-top:16px;font-family:var(--fh)">${t.dGaps}</b><ol class="stl">${gaps.map(g => `<li><span>${E(g)}</span></li>`).join("")}</ol>` : `<p style="margin-top:14px">${t.dNo}</p>`}
+   <div class="ra"><a class="wab" style="width:auto;margin:0;padding:12px 18px" target="_blank" rel="noopener" href="${DBH.wa(msg)}"><svg viewBox="0 0 24 24"><path d="${DBH.BRAND.whatsapp}"/></svg>${t.dAsk}</a><button class="ghost" type="button" data-dagain>${t.dAgain}</button></div></div>`; return;
+ }
+ const r = R[DS.i], ar = r.ar.o, o = L === "en" ? r.en.o.map((x, k) => [x[0], ar[k][1], x[1], ar[k][3], ar[k][4]]) : ar, at = L === "en" && r.atEn ? r.atEn : r.at;
+ $("out").innerHTML = `<div class="rep dq"><div class="tp"><span>${t.dStep} ${DS.i + 1} ${t.of} ${R.length} · ${E(at)}</span><span class="tm" id="tm">00:45</span></div><div class="bar"><i style="width:${DS.i / R.length * 100}%"></i></div><p class="ev">${E(L === "en" ? r.en.e : r.ar.e)}</p><div class="ops">${o.map((x, k) => `<button type="button" data-op="${k}">${E(x[0])}</button>`).join("")}</div><div id="dfb"></div></div>`;
+ DS.left = 45; DS.iv = setInterval(() => { DS.left--; const tm = $("tm"); if (tm) tm.textContent = "00:" + String(Math.max(0, DS.left)).padStart(2, "0"); if (DS.left <= 0) { clearInterval(DS.iv); if (DS.pick === null) { DS.pick = -1; document.querySelectorAll("[data-op]").forEach(b => b.disabled = true); $("dfb").innerHTML = `<p class="fb not">${t.tOut}</p><button class="go" type="button" data-dnext style="margin-top:10px">${DS.i < R.length - 1 ? t.dNext : t.dRes}</button>`; } } }, 1000);
+ DS.o = o;
+}
+function pick(k) {
+ const t = H[DBH.lang], o = DS.o[k], r = DRILL.rounds[DS.i]; if (DS.pick !== null) return; DS.pick = k; clearInterval(DS.iv);
+ const ok = o[1][0] > 0; if (ok) DS.good++; else if (o[3] || o[4]) DS.gaps.push(DRILL.rounds[DS.i].ar.o[k][4] || "");
+ document.querySelectorAll("[data-op]").forEach((b, n) => { b.disabled = true; if (n === k) b.classList.add(ok ? "ok" : "no"); });
+ const ref = r.ref ? r.ref[DBH.lang] : null;
+ $("dfb").innerHTML = `<p class="fb ${ok ? "okt" : "not"}">${E(o[2])}</p>${ref ? `<p class="ref">${E(ref[0])} · ${E(ref[1])}</p>` : ""}<button class="go" type="button" data-dnext style="margin-top:12px">${DS.i < DRILL.rounds.length - 1 ? t.dNext : t.dRes}</button>`;
+}
+function setMode(m) {
+ mode = m; document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
+ $("mSim").hidden = m !== "sim"; $("mDrill").hidden = m !== "drill"; clearInterval(DS.iv); 
+ if (m === "drill") { drillIntro(); DS.i = -1; $("out").innerHTML = ""; } else { if (last) report(last); else $("out").innerHTML = ""; }
+}
+
+// ---------- production line ----------
+function fside() {
+ const t = H[DBH.lang], S = SVC[DBH.lang].s;
+ $("fside").innerHTML = `<b style="font-family:var(--fh);font-size:20px">${E(t.sectors[sec][0])}</b><p>${E(t.sectors[sec][1])}</p><small>${t.pickSvc}</small><div class="fsvc">${SEC_SVC[sec].map(k => `<button type="button" data-svc="${k}" aria-pressed="${k === svc}" style="--c:${["#7fb6f2", "#86d48f", "#bf9cf0"][sec]}"><i></i>${E(S[k][1])}</button>`).join("")}</div>`;
+}
+function line(reset) {
+ const t = H[DBH.lang], S = SVC[DBH.lang].s;
+ $("sts").innerHTML = t.stages.map((s, i) => `<button type="button" class="st ${i === stg ? "on" : i < stg ? "dn" : ""}" data-st="${i}"><span class="mach"><svg class="ic"><use href="#${STI[i]}"/></svg></span><b>${E(s[0])}</b></button>`).join("");
+ const pkg = $("pkg"), w = $("sts").clientWidth, cell = w / 4;
+ const x = stg < 0 ? -30 : stg >= 4 ? w - 30 : cell * stg + cell / 2 - 20;
+ pkg.style.insetInlineStart = x + "px"; pkg.textContent = svc === null ? "●" : String(svc + 1).padStart(2, "0");
+ $("belt").classList.toggle("paused", !playing);
+ $("now").textContent = svc === null ? "" : S[svc][1];
+ if (stg >= 0 && stg < 4) $("stpane").innerHTML = `<small>${t.st} ${stg + 1} / 4</small><b>${E(t.stages[stg][0])}</b><p>${E(t.stages[stg][1])}</p>`;
+ else if (stg >= 4) $("stpane").innerHTML = `<small>${t.outT}</small><b>${E(S[svc][1])}</b><div class="outp">${S[svc][4].map(a => `<span>${E(a)}</span>`).join("")}</div>`;
+ else $("stpane").innerHTML = `<p>${E(t.xP)}</p>`;
+ $("play").textContent = playing ? t.pause : t.play; $("rst").textContent = t.rst;
+}
+function tick() { clearTimeout(timer); if (!playing || svc === null) return; timer = setTimeout(() => { stg++; if (stg > 4) { const L = SEC_SVC[sec], n = L.indexOf(svc); svc = L[(n + 1) % L.length]; stg = 0; fside(); } line(); tick(); }, stg >= 4 ? 2600 : 1700); }
+function setSec(i) { sec = i; try { sessionStorage.setItem("dbh-sector", i); } catch (e) {} svc = SEC_SVC[i][0]; stg = 0; document.querySelectorAll("[data-sec]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.sec === i)); fside(); line(); tick(); }
+
+// ---------- services ----------
+function svx() {
+ const t = H[DBH.lang], S = SVC[DBH.lang].s, s = S[cur];
+ $("svl").innerHTML = S.map((x, i) => `<li><button type="button" data-sv="${i}" aria-current="${i === cur}"><em>0${i + 1}</em><svg class="ic"><use href="#${SICO[i]}"/></svg><span>${E(x[1])}</span></button></li>`).join("");
+ const msg = `${t.hi}\n${t.kT}: ${s[1]}`;
+ $("svd").innerHTML = `<div class="tp"><span class="ti"><svg class="ic"><use href="#${SICO[cur]}"/></svg></span><div><small style="color:var(--bblue);font-weight:700">${t.sN} ${cur + 1} ${t.of || "/"} 7</small><h3>${E(s[1])}</h3></div></div><p class="one">${E(s[2])}</p>
+  <div class="lbl">${t.how}</div><p class="how">${E(s[3])}</p><div class="lbl">${t.areas}</div><div class="ars">${s[4].map((a, i) => `<div><b>${i + 1}</b>${E(a)}</div>`).join("")}</div>
+  <div class="acts"><a class="wab" style="width:auto;margin:0;padding:12px 18px" target="_blank" rel="noopener" href="${DBH.wa(msg)}"><svg viewBox="0 0 24 24"><path d="${DBH.BRAND.whatsapp}"/></svg>${t.askS}</a><a class="ghost" href="services.html#${s[0]}" data-go>${t.more} <svg class="ic dir"><use href="#i-arrow"/></svg></a></div>`;
+}
+
+// ---------- count-up ----------
+let cio;
+function countUp() {
+ const els = document.querySelectorAll("[data-cnt]"); if (cio) cio.disconnect();
+ if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+ cio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; cio.unobserve(en.target); const el = en.target, n = +el.dataset.cnt, f = el.dataset.fmt, t0 = performance.now();
+  const tick = t => { const k = Math.min(1, (t - t0) / 900), v = Math.round(n * (1 - Math.pow(1 - k, 3))); el.textContent = f.replace(/[0-9][0-9,]*/, v.toLocaleString("en-US")); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }), { threshold: .5 });
+ els.forEach(e => cio.observe(e));
+}
+// ---------- consult ----------
+function cons() {
+ const t = H[DBH.lang];
+ $("cs").innerHTML = `<span>${t.cS}</span>` + t.sectors.map((s, i) => `<button type="button" data-cs="${i}" aria-pressed="${i === csec}">${E(s[0])}</button>`).join("");
+ const txt = $("ct").value.trim();
+ const msg = `${t.hi}${csec >= 0 ? `\n${t.kS}: ${t.sectors[csec][0]}` : ""}${txt ? `\n${t.kT}: ${txt}` : ""}`;
+ $("wab").href = DBH.wa(msg); $("wab").innerHTML = `<svg viewBox="0 0 24 24"><path d="${DBH.BRAND.whatsapp}"/></svg>${t.wab}`;
+}
+
+// ---------- hero: fixed preview the visitor controls, 50 examples in one strip, typed service names ----------
+let scS = 0, pvi = 0;
+const SICO_H = ["i-trend", "i-chip", "i-shield", "i-server", "i-lock", "i-grid", "i-cap"];
+function scList() { return SCN[DBH.lang].map((x, i) => [x, i]).filter(([x]) => x[0] === scS); }
+function exs() {
+ const t = H[DBH.lang], S = SVC[DBH.lang].s, L = scList();
+ $("exs").innerHTML = `<div class="exh"><b>${E(t.scH)}</b></div>
+ <div class="sct" role="tablist" aria-label="${E(t.scSvc)}">${S.map((x, i) => `<button type="button" role="tab" data-scs="${i}" aria-selected="${i === scS}">${DBH.ic(SICO_H[i])}<span>${E(x[1])}</span></button>`).join("")}</div>
+ <div class="exw"><button type="button" class="exa pv0" data-exs="-1" aria-label="${E(t.prevE)}">${DBH.ic("i-arrow", "dir")}</button><div class="exr" id="exr"><div class="exl">${L.map(([x, i], k) => `<button type="button" data-ex="${i}" aria-pressed="${i === pvi}"><em>${k + 1}</em>${E(x[1])}</button>`).join("")}</div></div><button type="button" class="exa nx0" data-exs="1" aria-label="${E(t.nextE)}">${DBH.ic("i-arrow", "dir")}</button></div>`;
+ const on = document.querySelector(".exl [aria-pressed=true]"); if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+}
+const LVK = { pdpl: "i-lock", ai: "i-spark", cy: "i-shield", sec: "i-scale" };
+function regName(row) { const id = ((row.items[0] || [])[1] || [])[0], R = SIM.REF[id]; return R ? R[DBH.lang][0].split(" · ")[0] : row.topic; }
+function pv() {
+ const t = H[DBH.lang], S = SVC[DBH.lang].s, sc = SCN[DBH.lang][pvi], k = sc[0], text = sc[1], r = SIM.analyze(text, DBH.lang), b = Math.min(3, r.risk.bandI || 0);
+ const L = scList(), pos = L.findIndex(x => x[1] === pvi) + 1;
+ const right = r.empty ? `<div><small class="lb">${E(t.pvAbout)}</small><p class="pvab">${E(S[k][2])}</p></div><div><small class="lb">${E(t.pvAreas)}</small><ol class="pvst">${S[k][4].map((a, j) => `<li><b>${j + 1}</b>${E(a)}</li>`).join("")}</ol></div>`
+  : `<div><small class="lb">${E(t.lvReq)}</small><div class="pvr">${r.rows.map((w, j) => `<div data-k="${w.k}" style="--d:${j}"><span class="lvi">${DBH.ic(LVK[w.k] || "i-scale")}</span><span><b>${E(w.topic)}</b><span class="rn">${E(regName(w))}</span></span><em>${E(t.req(w.items.length))}</em></div>`).join("")}</div></div>
+  <div><small class="lb">${E(t.lvRisk)}</small><div class="pvm b${b}"><b>${E(r.risk.band)}</b><div class="lvtr"><i data-lw="${r.risk.score / 16 * 100}"></i></div><span>${r.risk.score} ${E(t.of16)}</span></div>
+  <small class="lb" style="margin-top:14px">${E(t.lvSt)}</small><ol class="pvst">${r.steps.slice(0, 3).map((s, j) => `<li><b>${j + 1}</b>${E(s[1])}</li>`).join("")}</ol></div>`;
+ const msg = `${t.hi}\n${t.kT}: ${text}`;
+ $("live").innerHTML = `<div class="pvh"><span class="aib">${DBH.ic("i-spark")}${E(t.lvL)}</span><span class="pvt">${E(t.pvT)}</span><span class="pvn">${pos} / ${L.length}</span></div>
+  <div class="pvg"><div><p class="pvq">«${E(text)}»</p><span class="pvs">${E(t.pvS)}: <a href="services.html#${S[k][0]}">${E(S[k][1])}</a></span></div>${right}</div>
+  <div class="pvf">${r.empty ? `<a class="go" target="_blank" rel="noopener" href="${DBH.wa(msg)}">${E(t.pvAsk)}${DBH.ic("i-arrow", "dir")}</a>` : `<button type="button" class="go" data-lvopen="${pvi}">${E(t.lvOpen)}${DBH.ic("i-arrow", "dir")}</button>`}<button type="button" class="lvo" data-lvtry>${E(t.lvTry)}</button></div>`;
+ requestAnimationFrame(() => document.querySelectorAll("#live [data-lw]").forEach(x => x.style.width = x.dataset.lw + "%"));
+ svtFix(k);
+}
+function setEx(i) { pvi = i; document.querySelectorAll(".exl [data-ex]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.ex === pvi)); const on = document.querySelector(".exl [aria-pressed=true]"); if (on) on.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" }); pv(); }
+function stepEx(d) { const L = scList(), p = L.findIndex(x => x[1] === pvi); setEx(L[(p + d + L.length) % L.length][1]); }
+function setScS(i) { scS = i; pvi = scList()[0][1]; exs(); pv(); }
+// typed service names: each name types itself and links to its page; a picked example fixes the related one
+let svT, svI = 0, svFixed = -1;
+function svtType() {
+ clearTimeout(svT); const S = SVC[DBH.lang].s, el = $("svtT"), a = $("svtA"), p = a.parentElement; if (!el) return;
+ if (svFixed >= 0) { el.textContent = S[svFixed][1]; a.href = "services.html#" + S[svFixed][0]; p.classList.add("fix"); return; }
+ p.classList.remove("fix"); const w = S[svI % S.length]; a.href = "services.html#" + w[0];
+ if (reduce) { el.textContent = w[1]; return; }
+ let c = 0, del = false;
+ const step = () => { const name = w[1]; c += del ? -2 : 1; el.textContent = name.slice(0, Math.max(0, c));
+  if (!del && c >= name.length) { del = true; svT = setTimeout(step, 1800); return; }
+  if (del && c <= 0) { svI++; svT = setTimeout(svtType, 250); return; }
+  svT = setTimeout(step, del ? 16 : 45); };
+ step();
+}
+function svtFix(k) { svFixed = k; svtType(); }
+function paintHero(t) {
+ $("aiB").textContent = t.aiB; $("bxM").textContent = t.bxM; $("vl").textContent = t.vl; $("svtL").textContent = t.svtL;
+ $("q").placeholder = matchMedia("(max-width:560px)").matches ? t.phS : t.ph; $("q").setAttribute("aria-label", t.ph); $("goL").textContent = t.go;
+ exs(); heroIn(); svFixed = -1; pv(); svFixed = -1; svtType();
+}
+let heroDone = false;
+function heroIn() {
+ const h = $("hH"); if (!h || reduce) return; let k = 0;
+ [...h.childNodes].forEach(n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) { f.append(w); return; } const sp = document.createElement("span"); sp.className = "hw"; sp.style.animationDelay = (k++ * 60) + "ms"; sp.textContent = w; f.append(sp); }); n.replaceWith(f); } else { n.classList.add("hw"); n.style.animationDelay = (k++ * 60) + "ms"; } });
+}
+function paint(lang) {
+ const t = H[lang];
+ document.title = (lang === "ar" ? "ديجتال بزنس هاوس" : "Digital Business House") + " · " + (lang === "ar" ? "من القرارات إلى أثر مستدام" : "From Decisions to Sustainable Impact");
+ $("hEy").textContent = t.ey; $("hH").innerHTML = t.h; $("hP").textContent = t.p;
+ const mb = document.querySelectorAll("[data-mode]"); mb[0].textContent = t.mSim; mb[1].innerHTML = `<span class="dot"></span>${t.mDrill}`;
+ paintHero(t);
+ ["xEy", "xH", "xP", "sEy", "sH", "sP", "pEy", "pH", "pN", "cEy", "cH", "cP", "cL", "cPr"].forEach(k => $(k).textContent = t[k]);
+ $("ct").placeholder = t.cPh;
+ $("stabs").innerHTML = t.sectors.map((s, i) => `<button type="button" data-sec="${i}" aria-pressed="${i === sec}"><svg class="ic"><use href="#${XICO[i]}"/></svg>${E(s[0])}</button>`).join("");
+ const PL = ["leadership.html", "expertise.html#files", "expertise.html#files", "about.html#s-reg"];
+ $("prf").innerHTML = t.prf.map((p, i) => `<a class="card top" data-in href="${PL[i]}" data-go><b data-cnt="${p[0].replace(/[^0-9]/g, "")}" data-fmt="${E(p[0])}">${p[0]}</b><span>${E(p[1])}</span><em>${E(t.pMore)} ${DBH.ic("i-arrow", "dir")}</em></a>`).join("");
+ $("eH").textContent = t.eH; $("eP").textContent = t.eP; DBH.entities($("ents")); countUp();
+ if (svc === null) { svc = SEC_SVC[sec][0]; stg = 0; }
+ fside(); line(); svx(); cons();
+ if (mode === "drill") { drillIntro(); drill(); } else if (last) report(last);
+}
+DBH.init(0, paint, NOTES);
+try { const l = sessionStorage.getItem("dbh-last"); if (l) $("ct").value = l; cons(); } catch (e) {}
+function aiRun(done) {
+ const t = H[DBH.lang]; if (reduce) { done(); return; }
+ $("out").innerHTML = `<div class="aip" role="status">${DBH.ic("i-spark")}<ol>${t.aiSteps.map((x, i) => `<li style="--d:${i}"><i></i>${E(x)}</li>`).join("")}</ol></div>`;
+ $("out").scrollIntoView({ block: "nearest", behavior: "smooth" }); setTimeout(done, 1500);
+}
+function useEx(i) { const v = SCN[DBH.lang][i][1]; $("q").value = v; aiRun(() => report(v)); $("out").scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); }
+$("f").addEventListener("submit", e => { e.preventDefault(); const v = $("q").value.trim() || SCN[DBH.lang][pvi][1]; $("q").value = v; const b = $("f").querySelector(".go"); b.disabled = true; aiRun(() => { b.disabled = false; report(v); }); });
+document.addEventListener("click", e => {
+ const xc = e.target.closest("[data-exc]"); if (xc) { exc = +xc.dataset.exc; exs(); return; }
+ const x = e.target.closest("[data-ex]"); if (x) { setEx(+x.dataset.ex); return; }
+ const lo = e.target.closest("[data-lvopen]"); if (lo) { useEx(+lo.dataset.lvopen); return; }
+ if (e.target.closest("[data-lvtry]")) { $("q").value = ""; $("q").focus({ preventScroll: true }); $("q").closest(".box").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); return; }
+ const es = e.target.closest("[data-exs]"); if (es) { stepEx(+es.dataset.exs); return; }
+ const ss = e.target.closest("[data-scs]"); if (ss) { setScS(+ss.dataset.scs); return; }
+ if (e.target.closest("[data-again]")) { $("out").innerHTML = ""; last = null; $("q").value = ""; $("q").focus(); return; }
+ const m = e.target.closest("[data-mode]"); if (m) { setMode(m.dataset.mode); return; }
+ if (e.target.closest("[data-dstart]") || e.target.closest("[data-dagain]")) { DS.i = 0; DS.good = 0; DS.gaps = []; DS.pick = null; drill(); return; }
+ const op = e.target.closest("[data-op]"); if (op) { pick(+op.dataset.op); return; }
+ if (e.target.closest("[data-dnext]")) { DS.i++; DS.pick = null; drill(); return; }
+ const sc = e.target.closest("[data-sec]"); if (sc) { setSec(+sc.dataset.sec); return; }
+ const sv = e.target.closest("[data-svc]"); if (sv) { svc = +sv.dataset.svc; stg = 0; playing = true; fside(); line(); tick(); return; }
+ const st = e.target.closest("[data-st]"); if (st) { stg = +st.dataset.st; playing = false; clearTimeout(timer); line(); return; }
+ if (e.target.closest("#play")) { playing = !playing; if (playing && stg >= 4) stg = 0; line(); tick(); return; }
+ if (e.target.closest("#rst")) { stg = 0; playing = true; line(); tick(); return; }
+ const s2 = e.target.closest("[data-sv]"); if (s2) { cur = +s2.dataset.sv; svx(); return; }
+ const c = e.target.closest("[data-cs]"); if (c) { csec = csec === +c.dataset.cs ? -1 : +c.dataset.cs; cons(); return; }
+});
+$("ct").addEventListener("input", cons);
+addEventListener("resize", () => line());
+// start the line only when it is on screen
+if ("IntersectionObserver" in window) { playing = false; new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !playing && stg < 1) { playing = !reduce; line(); tick(); } })).observe($("expertise")); }
+if (location.hash === "#drill") setMode("drill");
+</script>
+</body>
+</html>

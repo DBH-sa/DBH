@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الخدمات | ديجتال بزنس هاوس</title><meta name="theme-color" content="#0B1738">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.grp{margin-top:34px}
+.grp .gh{font-size:18px;display:flex;align-items:center;gap:12px;color:var(--navy)}
+.grp .gh span{font-size:12.5px;font-weight:700;color:var(--bblue);background:#eef3fb;border-radius:999px;padding:2px 10px;font-family:Cairo,sans-serif}
+.grp .gh:after{content:"";flex:1;height:1px;background:#e3e9f4}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:14px}
+.sc{background:#fff;border:1px solid #e3e9f4;border-radius:22px;padding:22px;text-align:start;display:flex;flex-direction:column;gap:10px;transition:transform .25s var(--e-out),box-shadow .25s,border-color .25s;color:var(--ink);position:relative;overflow:hidden}
+.sc:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--tri);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--e-out)}
+.sc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,27,58,.1);border-color:transparent}
+.sc:hover:before,.sc[aria-current=true]:before{transform:none}
+.sc[aria-current=true]{box-shadow:0 0 0 2px var(--navy),0 18px 40px rgba(13,27,58,.1)}
+.sc .tp{display:flex;align-items:center;justify-content:space-between}
+.sc .ti{width:50px;height:50px;border-radius:15px;background:var(--navy);color:var(--lime);display:grid;place-items:center}
+.sc .ti .ic{width:24px;height:24px}
+.sc .n{font-family:var(--fh);color:#c3cde0;font-size:28px}
+.sc b{font-family:var(--fh);font-size:18px;line-height:1.5}
+.sc p{color:var(--muted);font-size:14.5px;line-height:1.8}
+.sc .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.sc .ch span{font-size:12.5px;background:#f2f5fb;border-radius:999px;padding:3px 10px;color:#3b4d72}
+.sc .go2{font-weight:700;color:var(--lblue);font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.det{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+@media(max-width:980px){.det{grid-template-columns:1fr}}
+.sl{list-style:none;padding:0;position:sticky;top:100px;display:grid;gap:4px}
+.sl button{width:100%;text-align:start;background:none;border:0;border-inline-start:3px solid #e3e9f4;padding:9px 14px;font-size:14.5px;color:var(--muted);transition:all .2s}
+.sl button:hover{color:var(--ink)}
+.sl button[aria-current=true]{border-color:var(--navy);color:var(--navy);font-weight:800;background:#fff}
+@media(max-width:980px){.sl{position:static;display:flex;overflow-x:auto;gap:6px}.sl li{flex:none}.sl button{border:1px solid #d6e0f0;border-radius:999px;white-space:nowrap}.sl button[aria-current=true]{background:var(--navy);color:#fff}}
+.pnl{padding:34px 36px;scroll-margin-top:100px}
+.pnl .hd2{display:flex;gap:18px;align-items:center}
+.pnl .ti{width:66px;height:66px;border-radius:20px;background:var(--navy);color:var(--lime);display:grid;place-items:center;flex:none;box-shadow:0 12px 28px rgba(11,23,56,.25)}
+.pnl .ti .ic{width:32px;height:32px}
+.pnl h2{font-size:clamp(24px,2.8vw,34px)}
+.pnl .one{color:var(--muted);font-size:17px;margin-top:6px}
+.pnl .lbl{font-family:var(--fh);font-size:15.5px;color:var(--navy);margin-top:28px;display:flex;gap:10px;align-items:center}
+.pnl .lbl:after{content:"";flex:1;height:1px;background:#e3e9f4}
+.pnl .how{font-size:17px;line-height:2;margin-top:8px;color:#2c3c5e}
+.ars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ars div{border:1px solid #e3e9f4;border-radius:14px;padding:13px 14px;display:flex;gap:10px;align-items:center;font-weight:700}
+.ars b{width:30px;height:30px;border-radius:10px;background:#eef3fb;color:var(--lblue);display:grid;place-items:center;font-size:13px;flex:none}
+.bl{list-style:none;padding:0;margin-top:12px;columns:2;column-gap:20px}
+.bl li{break-inside:avoid;padding:6px 0 6px;display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.bl li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime);border:2px solid var(--navy);margin-top:9px}
+@media(max-width:640px){.ars{grid-template-columns:1fr}.bl{columns:1}.pnl{padding:24px 20px}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid #eef2f8;align-items:center}
+.wab{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;text-decoration:none}
+.wab svg{width:20px;height:20px;fill:#fff}
+.nav2{display:flex;gap:8px;margin-inline-start:auto}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+@media(max-width:760px){.models{grid-template-columns:1fr}.models:before{display:none}}
+.models{position:relative}.models:before{content:"";position:absolute;inset-inline:16%;top:50%;height:2px;background:linear-gradient(90deg,var(--lime),rgba(186,236,77,.15));z-index:0}
+.models div{position:relative;z-index:1;backdrop-filter:blur(6px);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:18px;color:#fff;font-weight:700;display:flex;gap:12px;align-items:center}
+.models i{font-style:normal;width:36px;height:36px;border-radius:12px;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-family:var(--fh);flex:none}
+
+/* v16 · decision journey */
+.jy{margin-top:30px;background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;position:relative}
+.jy:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--tri)}
+.jtop{display:flex;align-items:center;gap:14px;padding:20px 26px 0;flex-wrap:wrap}
+.jprog{display:flex;gap:6px;flex:1;min-width:240px}
+.jprog span{flex:1;display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:#9aa8c4}
+.jprog span i{height:6px;border-radius:6px;background:#e7edf7;overflow:hidden;position:relative}
+.jprog span i:after{content:"";position:absolute;inset:0;background:var(--tri);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--e-out)}
+[dir=ltr] .jprog span i:after{transform-origin:left}
+.jprog span.dn,.jprog span.on{color:var(--navy)}
+.jprog span.dn i:after{transform:none}.jprog span.on i:after{transform:scaleX(.5)}
+.jback{background:none;border:1px solid #d6e0f0;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--navy)}
+.jback[hidden]{display:none}
+.jbody{padding:20px 26px 26px}
+.jq{font-family:var(--fh);font-size:clamp(20px,2.4vw,26px);line-height:1.4}
+.jqs{color:var(--muted);font-size:14.5px;margin-top:4px}
+.jops{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.jop{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #e1e8f3;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;transition:border-color .2s,transform .15s,box-shadow .2s;animation:fu .35s var(--e-out) both}
+.jop:hover{border-color:var(--navy);box-shadow:0 10px 26px rgba(13,27,58,.08)}
+.jop:active{transform:scale(.98)}
+.jop:focus-visible{outline:3px solid var(--bblue);outline-offset:2px}
+.jop .ti{width:40px;height:40px;border-radius:12px;background:#eef3fb;color:var(--lblue);display:grid;place-items:center;flex:none}
+.jop .ti .ic{width:20px;height:20px}
+.jop[aria-pressed=true]{border-color:var(--navy);background:#f3f8ff}
+.jsum{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.jsum span{background:#f2f5fb;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;color:#3b4d72}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}}
+.jres{animation:fu .45s var(--e-out)}
+.jres .rt{display:flex;gap:16px;align-items:center}
+.jres .rt .ti{width:60px;height:60px;border-radius:18px;background:var(--navy);color:var(--lime);display:grid;place-items:center;flex:none}
+.jres .rt .ti .ic{width:28px;height:28px}
+.jres .rt small{color:var(--green);font-weight:800;font-size:13px}
+.jres h2{font-size:clamp(22px,2.6vw,30px);line-height:1.35}
+.jres .one{color:var(--muted);font-size:16px;margin-top:4px}
+.jcols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px}
+@media(max-width:900px){.jcols{grid-template-columns:1fr}}
+.jc{border:1px solid #e6ecf6;border-radius:18px;padding:16px 18px}
+.jc h3{font-size:15px;color:var(--navy);margin-bottom:8px}
+.jc ul{list-style:none;padding:0;display:grid;gap:7px}
+.jc li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.7}
+.jc li .ic{width:18px;height:18px;color:var(--green);margin-top:3px}
+.jst{display:flex;gap:4px;margin:4px 0 10px}
+.jst span{flex:1;text-align:center;font-size:12px;font-weight:800;border-radius:8px;padding:4px 2px;background:#f2f5fb;color:#9aa8c4}
+.jst span.on{background:var(--navy);color:var(--lime)}
+.jst span.pa{color:var(--navy)}
+.jc p{font-size:14.5px;line-height:1.85;color:#2c3c5e}
+.jc .mdl{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.7}
+.jlg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.jlg span{width:84px;height:46px;border:1px solid #e6ecf6;border-radius:12px;display:grid;place-items:center;padding:6px 8px;background:#fff}
+.jlg span.dk{background:var(--navy);border-color:var(--navy)}
+.jlg img{max-width:100%;max-height:30px;object-fit:contain}
+.jcta{margin-top:20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:#f6f9fe;border-radius:18px;padding:16px 18px}
+@media(max-width:760px){.jcta{grid-template-columns:1fr}}
+.jmsg{background:#dcf8c6;color:#1d2b1a;border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:14px;line-height:1.8;white-space:pre-line;max-width:520px;position:relative}
+[dir=rtl] .jmsg{border-radius:14px 14px 4px 14px}
+.jmsg small{display:block;color:#5c7a52;font-size:12px;font-weight:700;margin-bottom:2px}
+.jcta .acts2{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.jcta .wab{justify-content:center;padding:14px 22px;font-size:16px}
+.jlinks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.jlinks button,.jlinks a{background:none;border:0;color:var(--lblue);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:4px}
+@media(max-width:560px){.jtop,.jbody{padding-inline:18px}.jops{grid-template-columns:1fr}}
+
+/* v17 · services explorer */
+.sl .slg{font-size:12.5px;font-weight:800;color:var(--bblue);padding:12px 14px 4px;list-style:none}
+.sl .slg:first-child{padding-top:0}
+.sl button{display:flex!important;align-items:center;gap:10px}
+.sl .sli{width:30px;height:30px;border-radius:10px;background:#eef3fb;color:var(--lblue);display:grid;place-items:center;flex:none;transition:all .2s}
+.sl .sli .ic{width:16px;height:16px}
+.sl button[aria-current=true] .sli{background:var(--navy);color:var(--lime)}
+.fitl{display:flex;gap:10px;align-items:center;margin-top:14px;background:#f1f8e6;border:1px solid #d7ecb3;border-radius:14px;padding:10px 14px;font-size:15px}
+.fitl .ic{color:var(--green);flex:none}
+.fitl b{color:var(--navy)}
+.jst2{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.jst2 span{display:inline-flex;align-items:center;gap:6px;background:#f2f5fb;border-radius:999px;padding:4px 12px 4px 6px;font-size:13px;font-weight:700;color:var(--navy)}
+.jst2 i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--navy);color:var(--lime);display:grid;place-items:center;font-size:11px}
+.jst2 span+span:before{content:"";width:0}
+@media(max-width:980px){.sl .slg{display:none}.sl button{padding:6px 12px 6px 6px!important}}
+/* v18 · service map: all seven at a glance, details open in place under their row */
+.smap{display:grid;gap:30px}
+.sgh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sgh span{font-family:var(--fh);font-size:13px;color:#fff;background:var(--navy);border-radius:8px;padding:2px 8px}
+.sgh h3{margin:0;font-size:19px;color:var(--navy)}
+.sgh em{font-style:normal;font-size:12.5px;color:var(--muted);background:#eef3fb;border-radius:999px;padding:1px 10px}
+.sgh:after{content:"";flex:1;height:1px;background:#e3e9f4}
+.sgrid{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-flow:row dense;gap:12px}
+.stile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid #e3e9f4;border-radius:22px;padding:20px;min-height:100%;box-shadow:0 10px 28px rgba(13,27,58,.05);transition:transform .25s var(--e-out),box-shadow .25s,border-color .25s}
+.stile:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(13,27,58,.1);border-color:#c9d6ec}
+.stile:focus-visible{outline:3px solid var(--bblue);outline-offset:3px}
+.stile[aria-expanded=true]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy),0 20px 40px rgba(13,27,58,.12)}
+.stile[aria-expanded=true]:after{content:"";position:absolute;inset-inline-start:calc(50% - 10px);bottom:-19px;border:10px solid transparent;border-top-color:var(--navy)}
+.stop{display:flex;align-items:center;justify-content:space-between}
+.stile .ti{width:46px;height:46px;border-radius:14px;background:#eaf2fc;color:var(--bblue);display:grid;place-items:center}
+.g1 .stile .ti{background:#eef7ec;color:var(--green)}
+.stile[aria-expanded=true] .ti{background:var(--navy);color:var(--lime)}
+.stile .ti .ic{width:22px;height:22px}
+.sn{font-family:var(--fh);font-size:13px;color:#a8b6d0}
+.stile b{font-family:var(--fh);font-size:18px;line-height:1.45;color:var(--navy)}
+.sd{font-size:14px;line-height:1.75;color:var(--muted)}
+.sfit{display:flex;gap:6px;align-items:flex-start;font-size:13px;font-weight:700;color:#3d5a1a;background:#f3fae6;border-radius:12px;padding:7px 10px;margin-top:auto}
+.sfit .ic{width:15px;height:15px;flex:none;margin-top:3px;color:var(--green)}
+.smore{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--bblue)}
+.smore .ic{width:15px;height:15px}
+.spnl{grid-column:1/-1;background:#fff;border-radius:24px;border:1px solid #dfe6f2;box-shadow:0 30px 70px rgba(13,27,58,.12);padding:26px 28px;margin-top:6px;position:relative;overflow:hidden;animation:spin2 .45s var(--e-out)}
+.spnl:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--tri)}
+.spnl:focus{outline:none}
+@keyframes spin2{from{opacity:0;transform:translateY(-10px)}}
+.sph{display:flex;gap:16px;align-items:flex-start}
+.sph .ti{width:56px;height:56px;border-radius:18px;background:var(--navy);color:var(--lime);display:grid;place-items:center;flex:none}
+.sph .ti .ic{width:26px;height:26px}
+.sph small{color:var(--bblue);font-weight:800;font-size:12.5px}
+.sph h3{font-size:26px;margin:2px 0 4px;color:var(--navy)}
+.sph p{margin:0;color:var(--muted);font-size:15px}
+.spx{margin-inline-start:auto;width:40px;height:40px;border-radius:12px;border:1px solid #dfe6f2;background:#fff;display:grid;place-items:center;color:var(--navy);flex:none}
+.spx .ic{width:18px;height:18px}.spx:hover{border-color:var(--navy)}
+.spg{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:24px;margin-top:22px;padding-top:22px;border-top:1px solid #eef2f8}
+.spg.two{grid-template-columns:1.3fr 1fr}
+.spg h4{font-size:15px;color:var(--navy);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.spg h4 em{font-style:normal;font-size:12px;background:var(--lime);color:var(--navy);border-radius:999px;padding:0 8px;font-family:Cairo,sans-serif}
+.spg .how{font-size:15.5px;line-height:1.95;margin:0 0 14px}
+.sck{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sck li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.6}
+.sck .ic{width:16px;height:16px;flex:none;margin-top:4px;color:var(--green)}
+.sar{display:grid;gap:8px}
+.sar div{display:flex;align-items:center;gap:12px;background:#f6f9fd;border:1px solid #e6edf7;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14.5px}
+.sar b{font-family:var(--fh);color:var(--bblue);font-size:13px}
+.spf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid #eef2f8}
+.spf .wab{width:auto;margin:0;padding:12px 20px}
+@media(max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.spg,.spg.two{grid-template-columns:1fr}}
+@media(max-width:600px){.sgrid{grid-template-columns:1fr}.spnl{padding:20px 18px}.sph h3{font-size:21px}.stile[aria-expanded=true]:after{display:none}}
+/* v20 · need → real situations → the fitting service; the services map below follows the choice */
+.nd2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;padding:0!important;overflow:hidden}
+.ndl{background:#f6f9fd;border-inline-end:1px solid #e6edf7;padding:18px 14px;display:grid;gap:6px;align-content:start}
+.ndl h3{font-size:14px;color:var(--bblue);margin:0 6px 6px}
+.ndn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.5;transition:background .2s}
+.ndn .ti{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--bblue);display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(13,27,58,.06)}
+.ndn .ti .ic{width:17px;height:17px}
+.ndn:hover{background:#eaf1fb}
+.ndn[aria-selected=true]{background:var(--navy);color:#fff}
+.ndn[aria-selected=true] .ti{background:rgba(255,255,255,.1);color:var(--lime)}
+.ndn:focus-visible{outline:3px solid var(--bblue);outline-offset:2px}
+.ndr{padding:22px 24px;min-width:0}
+.ndh small{color:var(--bblue);font-weight:800;font-size:12.5px}
+.ndh h2{font-size:22px;margin:2px 0 14px;outline:none}
+.nsc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nsi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;border:1px solid #e3e9f4;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.65;color:var(--ink);transition:border-color .2s,background .2s}
+.nsi em{font-style:normal;font-size:11.5px;font-weight:800;width:22px;height:22px;border-radius:50%;background:#eef3fb;color:var(--bblue);display:grid;place-items:center;flex:none;margin-top:1px}
+.nsi:hover{border-color:#b9c9e6;background:#fbfcfe}
+.nsi[aria-pressed=true]{border-color:var(--navy);background:#f3f7fe;box-shadow:0 0 0 1px var(--navy)}
+.nsi[aria-pressed=true] em{background:var(--navy);color:var(--lime)}
+.nsi:focus-visible{outline:3px solid var(--bblue);outline-offset:2px}
+.nres{margin-top:16px;border-top:1px solid #eef2f8;padding-top:16px}
+.nres .rt{display:flex;gap:14px;align-items:flex-start}
+.nres .rt .ti{width:48px;height:48px;border-radius:14px;background:var(--navy);color:var(--lime);display:grid;place-items:center;flex:none}
+.nres .rt .ti .ic{width:22px;height:22px}
+.nres small{color:var(--bblue);font-weight:800;font-size:12.5px}
+.nres h3{font-size:21px;margin:2px 0 4px;color:var(--navy)}
+.nres .one{margin:0;color:var(--muted);font-size:14.5px}
+.nget{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.nget li{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.nget .ic{width:16px;height:16px;color:var(--green);flex:none}
+.nact{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.nact .wab{width:auto;margin:0;padding:12px 18px}
+.nrd{display:inline-flex;gap:6px;align-items:center;font-weight:800;color:var(--bblue);text-decoration:none;font-size:14px}
+.nrd .ic{width:15px;height:15px}
+.stile.pk{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime),0 16px 34px rgba(13,27,58,.08)}
+.pkt{font-family:Cairo,sans-serif;font-size:11.5px;font-weight:800;color:var(--navy);background:var(--lime);border-radius:999px;padding:2px 9px}
+@media(max-width:900px){.nd2{grid-template-columns:1fr}.ndl{border:0;border-bottom:1px solid #e6edf7;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.ndl h3{display:none}.ndn{white-space:nowrap}.nsc,.nget{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="main">
+ <section class="phero dark" style="padding-bottom:60px"><div class="wrap"><div class="crumb"><a href="index.html" data-go id="cH"></a><span aria-hidden="true">/</span><span id="cC"></span></div><div class="ey" id="ey"></div><h1 id="h1"></h1><p class="lead" id="lead"></p>
+  <div class="jy nd2" id="jy"><div class="ndl" id="ndl" role="tablist"></div><div class="ndr" id="jbody" aria-live="polite"></div></div></div></section>
+ <section class="sec" id="detail" style="padding-top:50px"><div class="wrap"><div class="ey b" id="aEy"></div><h2 id="aH"></h2></div><div class="wrap smap" id="smap" style="margin-top:26px"></div></section>
+ <section class="close dark" id="dbhClose"></section>
+</main>
+<script src="svc-data.js"></script>
+<script src="site.js"></script>
+<script src="profile-data.js"></script>
+<script src="scenarios.js"></script>
+<script>
+const T = {
+ ar: { t: "الخدمات", ey: "الخدمات", h1: "خبرة تمتد من القرار إلى التنفيذ", lead: "اختر ما تحتاجه، ثم الموقف الأقرب لوضع مؤسستك، لتعرف الخدمة المناسبة وما تحصل عليه منها.", ndH: "ما الذي تحتاجه؟", scH: "مواقف حقيقية من السوق السعودي", scQ: "أي موقف يشبه وضعك؟", picked: "يناسب احتياجك",
+  steps: ["احتياجك", "مجالك", "مرحلتك"], back: "رجوع",
+  q: ["ما الذي تريد الوصول إليه؟", "ما مجال مؤسستك؟", "في أي مرحلة أنت الآن؟"], qs: ["اختر الأقرب لاحتياجك، ويمكنك التعديل لاحقًا.", "يساعدنا ذلك في توضيح خبرة الفريق في مجالك.", "حتى نوضح لك من أين نبدأ معك."],
+  needs: ["أحتاج خطة واضحة للتحول الرقمي", "أريد استخدام الذكاء الاصطناعي في مؤسستي", "أريد الالتزام بالأنظمة وتقليل المخاطر", "أحتاج بنية تقنية ومراكز بيانات موثوقة", "أحتاج حماية المنشأة وأنظمة السلامة", "أريد ربط الأنظمة والتطبيقات ببعضها", "أريد تطوير قدرات فريقي"],
+  sectors: ["المصارف والخدمات المالية", "الرعاية الصحية والتقنيات الطبية", "التقنية والبنية التحتية", "مجال آخر"],
+  phase: ["ما زلت أدرس الفكرة", "أعرف ما أريد وأحتاج تصميم الحل", "جاهز للتنفيذ", "نفّذنا ونريد تمكين الفريق"],
+  stages: [["الفهم", "نحلل احتياجات المؤسسة وأهدافها وتحدياتها ونحدد النتيجة المطلوبة."], ["التصميم", "نصمم الحل ونموذج التشغيل وخريطة الطريق وأولويات التنفيذ."], ["التنفيذ", "ندير تنفيذ الحلول والتكامل، مع متابعة الجودة والمخاطر والجاهزية."], ["التمكين", "ننقل المعرفة ونبني القدرات وندعم التحسين المستمر."]],
+  fit: "الخدمة الأنسب لك", get: "ما تحصل عليه", start: "كيف نبدأ معك", exp: "خبرة الفريق في مجالك", lgB: "مؤسسات مصرفية ومالية ضمن خبرات الفريق", lgH: "مستشفيات ضمن خبرات الفريق", lgP: "من شركائنا",
+  mdl: "ونختار معك نموذج التنفيذ: التنفيذ المباشر، أو التنفيذ المتكامل، أو التنفيذ بالتعاون مع شريك متخصص أو معتمد عند الحاجة.",
+  ready: "رسالتك جاهزة", send: "أرسل طلبك عبر واتساب", edit: "عدّل إجاباتك", read: "اقرأ تفاصيل الخدمة",
+  aEy: "كل الخدمات", aH: "خدمات ديجتال بزنس هاوس", fitIf: "مناسبة لك إذا قلت:",
+  g: [["الاستشارات والتحول والحوكمة", [0, 1, 2]], ["التقنية والتنفيذ وتطوير القدرات", [3, 4, 5, 6]]], cnt: "خدمات", det: "التفاصيل",
+  wey: "ما نقدمه", how: "كيف نساعد", areas: "مجالات العمل", incl: "ما يشمله العمل", n: "الخدمة", of: "من", ask: "اطلب هذه الخدمة عبر واتساب", prev: "السابقة", next: "التالية", hi: "مرحبًا ديجتال بزنس هاوس، أرغب في طلب استشارة بشأن خدماتكم.", kT: "الخدمة", kN: "الاحتياج", kS: "المجال", kP: "المرحلة" },
+ en: { t: "Services", ey: "Services", h1: "Expertise from decision to delivery", lead: "Pick what you need, then the situation closest to your organisation, to see the service that fits and what you get from it.", ndH: "What do you need?", scH: "Real situations from the Saudi market", scQ: "Which situation is closest to yours?", picked: "Fits your need",
+  steps: ["Your need", "Your sector", "Your stage"], back: "Back",
+  q: ["What do you want to achieve?", "What is your organization's sector?", "Where are you now?"], qs: ["Pick the closest need; you can change it later.", "This helps us show the team's experience in your sector.", "So we can show where we start with you."],
+  needs: ["A clear digital transformation plan", "Using AI in my organization", "Meeting regulations and reducing risk", "Reliable IT infrastructure and data centers", "Protecting facilities and safety systems", "Connecting systems and applications", "Building my team's capabilities"],
+  sectors: ["Banking & financial services", "Healthcare & medical technology", "Technology & infrastructure", "Another sector"],
+  phase: ["Still exploring the idea", "I know what I want and need a solution design", "Ready to implement", "Implemented and want to enable the team"],
+  stages: [["Understand", "We examine needs, goals, challenges, and the outcome to achieve."], ["Design", "We shape the solution, operating model, roadmap, and delivery priorities."], ["Deliver", "We manage implementation and integration while tracking quality, risk, and readiness."], ["Enable", "We transfer knowledge, build capabilities, and support continuous improvement."]],
+  fit: "The service that fits you", get: "What you get", start: "How we start with you", exp: "The team's experience in your sector", lgB: "Banks within the team's experience", lgH: "Hospitals within the team's experience", lgP: "Our partners",
+  mdl: "We then choose the delivery model with you: direct delivery, integrated delivery, or delivery with a specialist or certified partner when needed.",
+  ready: "Your message is ready", send: "Send your request on WhatsApp", edit: "Change your answers", read: "Read the service details",
+  aEy: "All services", aH: "Digital Business House services", fitIf: "A fit if you said:",
+  g: [["Advisory, transformation & governance", [0, 1, 2]], ["Technology, delivery & capability", [3, 4, 5, 6]]], cnt: "services", det: "Details",
+  wey: "What we do", how: "How we help", areas: "Areas of work", incl: "", n: "Service", of: "of", ask: "Request this service on WhatsApp", prev: "Previous", next: "Next", hi: "Hello Digital Business House, I would like to request a consultation about your services.", kT: "Service", kN: "Need", kS: "Sector", kP: "Stage" }
+};
+// verbatim bullets from profile slide 06 (Arabic only)
+const INCL = { 0: ["بناء استراتيجيات التحول والتقنية.", "تطوير نموذج التشغيل المستهدف.", "تطوير خرائط الطريق وترتيب أولويات المبادرات.", "تحليل متطلبات الأعمال والمتطلبات التقنية.", "إعداد طلبات تقديم العروض ومراجعتها.", "تقييم الحلول والموردين.", "دعم قرارات الشراء والتنفيذ.", "تقييم الجاهزية للإطلاق والتشغيل."],
+ 1: ["تطوير استراتيجية الذكاء الاصطناعي المؤسسي.", "تحديد حالات الاستخدام ذات الأولوية.", "وضع أطر الحوكمة والمساءلة.", "إنشاء مراكز التميز.", "تعزيز جاهزية البيانات.", "اختيار المنصات والحلول المناسبة.", "الانتقال بالمبادرات من مرحلة التطبيق التجريبي إلى التطبيق الشامل على مستوى المؤسسة."],
+ 2: ["الحوكمة المؤسسية وحوكمة التقنية.", "إدارة المخاطر.", "الامتثال.", "الأمن السيبراني.", "إدارة مخاطر الأطراف الثالثة.", "استمرارية الأعمال.", "المرونة التشغيلية."] };
+const ICO = ["i-trend", "i-chip", "i-shield", "i-server", "i-lock", "i-grid", "i-cap"];
+const NOTES = { ar: ["قسم «احتياجك» بقى خطوتين واضحين: يختار احتياجه من 7، وبعدين الموقف الأقرب لوضعه من 10 مواقف حقيقية، فتظهر الخدمة المناسبة وما يحصل عليه منها ورسالة واتساب فيها الموقف اللي اختاره.", "الخدمة اللي بتناسب الاحتياج بتتعلّم في خريطة الخدمات تحتها بشارة «يناسب احتياجك»، فالقسمين مربوطين.", "كلمة «الخدمات السبع» اتشالت، والعنوان بقى «خدمات ديجتال بزنس هاوس».", "المواقف من نفس مصادر الرئيسية (أسئلة منشورة عن السوق السعودي ومعاد صياغتها). المصادر: الأسئلة الشائعة عن نظام حماية البيانات الشخصية (TCSA)، مقالات التميمي عن البيانات وضوابط الهيئة الوطنية للأمن السيبراني، أسئلة الفوترة الإلكترونية المرحلة الثانية (ClearTax)، تقرير قيود للمنشآت 2026، Morgan Lewis عن الامتثال السحابي، Gowling عن إطار مخاطر الذكاء الاصطناعي، استطلاع SAP وYouGov 2026، دليل التحول الرقمي من منشآت، نظام كاميرات المراقبة (سعوديبيديا)، دليل هدف (LearnSignal)، إطار استمرارية الأعمال من ساما، إرشادات سدايا للذكاء الاصطناعي التوليدي.", "أسماء الخدمات ووصفها ومجالاتها منقولة حرفيًا من dbh.sa. ربط كل احتياج بخدمة اجتهاد مني محتاج موافقة الفريق."], en: ["\"Your need\" is two clear steps: pick one of 7 needs, then the closest of 10 real scenarios, to see the matching service, what you get and a WhatsApp message with that scenario.", "The matching service is marked on the service map below, so the two sections are linked.", "The word \"seven\" is gone; the heading is \"Digital Business House services\".", "Scenarios share the homepage sources (published Saudi-market questions, rephrased).", "Service names, descriptions and areas are verbatim from dbh.sa; mapping needs to services is my proposal for the team to approve."] };
+const $ = id => document.getElementById(id), E = DBH.esc;
+const SPR = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7"/><path d="M15 9h5v5"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4"/><path d="M5 9v9h14V9"/><circle cx="12" cy="13" r="2.5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="8.5" y="14" width="7" height="7" rx="2"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></symbol></svg>`;
+document.body.insertAdjacentHTML("afterbegin", SPR);
+let cur = 0;
+{ const i = SVC.ar.s.findIndex(x => x[0] === location.hash.slice(1)); if (i >= 0) cur = i; }
+const ic = id => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
+let open = -1;
+function tileH(i, t, S) {
+ return `<button type="button" class="stile ${i === ND.need ? "pk" : ""}" data-k="${i}" aria-expanded="${i === open}" aria-controls="spnl"><span class="stop"><span class="ti">${ic(ICO[i])}</span><span class="sn">${i === ND.need ? `<span class="pkt">${E(t.picked)}</span>` : `0${i + 1}`}</span></span><b>${E(S[i][1])}</b><span class="sd">${E(S[i][2])}</span><span class="sfit">${DBH.ic("i-check")}«${E(t.needs[i])}»</span><span class="smore">${t.det} ${DBH.ic("i-arrow", "dir")}</span></button>`;
+}
+function panelH(i, t, S, L) {
+ const s = S[i], inc = L === "ar" && INCL[i];
+ return `<article class="spnl" id="spnl" tabindex="-1" aria-live="polite"><div class="sph"><span class="ti">${ic(ICO[i])}</span><div><small>${t.n} ${i + 1} ${t.of} 7 · ${t.wey}</small><h3>${E(s[1])}</h3><p>${E(s[2])}</p></div><button type="button" class="spx" data-close aria-label="${L === "ar" ? "إغلاق" : "Close"}">${DBH.ic("i-x")}</button></div>
+  <div class="spg ${inc ? "" : "two"}"><section><h4>${t.how}</h4><p class="how">${E(s[3])}</p><div class="jst2">${t.stages.map((x, k) => `<span><i>${k + 1}</i>${E(x[0])}</span>`).join("")}</div></section>
+  ${inc ? `<section><h4>${t.incl} <em>${INCL[i].length}</em></h4><ul class="sck">${INCL[i].map(x => `<li>${DBH.ic("i-check")}${E(x.replace(/\.$/, ""))}</li>`).join("")}</ul></section>` : ""}
+  <section><h4>${t.areas} <em>${s[4].length}</em></h4><div class="sar">${s[4].map((a, k) => `<div><b>0${k + 1}</b>${E(a)}</div>`).join("")}</div></section></div>
+  <div class="spf"><a class="wab" target="_blank" rel="noopener" href="${DBH.wa(`${t.hi}\n${t.kT}: ${s[1]}`)}"><svg viewBox="0 0 24 24"><path d="${DBH.BRAND.whatsapp}"/></svg>${t.ask}</a><div class="nav2"><button class="ghost" type="button" data-step="-1" ${i ? "" : "disabled"}>${t.prev}</button><button class="ghost" type="button" data-step="1" ${i < 6 ? "" : "disabled"}>${t.next}</button></div></div></article>`;
+}
+function smap() {
+ const L = DBH.lang, t = T[L], S = SVC[L].s;
+ $("smap").innerHTML = t.g.map(([name, ids], gi) => `<div class="sgrp g${gi}"><div class="sgh"><span>0${gi + 1}</span><h3>${E(name)}</h3><em>${ids.length} ${t.cnt}</em></div><div class="sgrid" style="--c:${ids.length}">${ids.map(i => tileH(i, t, S) + (i === open ? panelH(i, t, S, L) : "")).join("")}</div></div>`).join("");
+}
+function panel() { smap(); }
+const NICO = [0, 1, 2, 3, 4, 5, 6].map(i => ICO[i]), SICO2 = ["i-bank", "i-health", "i-server", "i-grid"];
+const J = { step: 0, need: -1, sec: -1, ph: -1 };
+function jprog() { const t = T[DBH.lang]; $("jprog").innerHTML = t.steps.map((x, i) => `<span class="${i < J.step ? "dn" : i === J.step ? "on" : ""}"><i></i>${E(x)}</span>`).join(""); $("jback").hidden = J.step === 0; $("jback").textContent = t.back; }
+function sumChips() { const t = T[DBH.lang], c = []; if (J.need >= 0) c.push(t.needs[J.need]); if (J.sec >= 0) c.push(t.sectors[J.sec]); if (J.ph >= 0) c.push(t.phase[J.ph]); return c.length ? `<div class="jsum">${c.map(x => `<span>${E(x)}</span>`).join("")}</div>` : ""; }
+const ND = { need: 0, sc: -1 };
+function journey(focus) {
+ const t = T[DBH.lang], L = DBH.lang, S = SVC[L].s;
+ $("ndl").innerHTML = `<h3>${E(t.ndH)}</h3>` + t.needs.map((o, i) => `<button type="button" role="tab" class="ndn" data-nd="${i}" aria-selected="${i === ND.need}"><span class="ti">${ic(ICO[i])}</span><span>${E(o)}</span></button>`).join("");
+ const list = SCN[L].map((x, i) => [x, i]).filter(([x]) => x[0] === ND.need);
+ const s = S[ND.need], sc = ND.sc >= 0 ? SCN[L][ND.sc][1] : "";
+ const msg = `${t.hi}\n${t.kT}: ${s[1]}${sc ? `\n${t.kN}: ${sc}` : ""}`;
+ $("jbody").innerHTML = `<div class="ndh"><small>${E(t.scH)}</small><h2 tabindex="-1" id="jq">${E(t.scQ)}</h2></div>
+  <div class="nsc">${list.map(([x, i], k) => `<button type="button" class="nsi" data-sc="${i}" aria-pressed="${i === ND.sc}"><em>${k + 1}</em><span>${E(x[1])}</span></button>`).join("")}</div>
+  <div class="nres"><div class="rt"><span class="ti">${ic(ICO[ND.need])}</span><div><small>${E(t.fit)}</small><h3>${E(s[1])}</h3><p class="one">${E(s[2])}</p></div></div>
+  <ul class="nget">${s[4].map(a => `<li>${DBH.ic("i-check")}${E(a)}</li>`).join("")}</ul>
+  <div class="nact"><a class="wab" target="_blank" rel="noopener" href="${DBH.wa(msg)}"><svg viewBox="0 0 24 24"><path d="${DBH.BRAND.whatsapp}"/></svg>${t.send}</a><a href="#${s[0]}" class="nrd" data-jread="${ND.need}">${t.read} ${DBH.ic("i-arrow", "dir")}</a></div></div>`;
+ if (focus) { const q = $("jq"); q && q.focus({ preventScroll: true }); }
+}
+function paint(lang) {
+ const t = T[lang], S = SVC[lang].s; document.title = `${t.t} | ${DBH.name}`;
+ $("cH").textContent = lang === "ar" ? "الرئيسية" : "Home"; $("cC").textContent = t.t;
+ ["ey", "h1", "lead", "aEy", "aH"].forEach(k => $(k).textContent = t[k]);
+ journey();
+ if ($("groups")) $("groups").innerHTML = t.g.map(([name, ids], gi) => `<div class="grp"><h3 class="gh">${E(name)} <span>${ids.length} ${t.cnt}</span></h3><div class="cards">${ids.map(i => `<button type="button" class="sc" data-s="${i}" data-in><div class="tp"><span class="ti">${ic(ICO[i])}</span><span class="n">0${i + 1}</span></div><b>${E(S[i][1])}</b><p>${E(S[i][2])}</p><div class="ch">${S[i][4].map(a => `<span>${E(a)}</span>`).join("")}</div><span class="go2">${t.det} ${DBH.ic("i-arrow", "dir")}</span></button>`).join("")}</div></div>`).join("");
+ smap();
+}
+function go(i, scroll) { cur = i; open = i; history.replaceState(null, "", "#" + SVC.ar.s[i][0]); smap(); const p = $("spnl"); if (p) { p.focus({ preventScroll: true }); if (scroll) { const tl = document.querySelector(`.stile[data-k="${i}"]`); (innerWidth < 900 ? tl : p).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: innerWidth < 900 ? "start" : "center" }); } } }
+DBH.init(2, paint, NOTES);
+document.addEventListener("click", e => {
+ const nd = e.target.closest("[data-nd]"); if (nd) { ND.need = +nd.dataset.nd; ND.sc = -1; journey(); smap(); return; }
+ const scb = e.target.closest("[data-sc]"); if (scb) { ND.sc = +scb.dataset.sc; journey(); return; }
+ const o = e.target.closest("[data-jo]"); if (o) { const i = +o.dataset.jo; if (J.step === 0) J.need = i; else if (J.step === 1) J.sec = i; else J.ph = i; o.setAttribute("aria-pressed", "true"); J.step++; setTimeout(() => journey(true), 120); return; }
+ if (e.target.closest("#jback")) { J.step = Math.max(0, J.step - 1); journey(true); return; }
+ if (e.target.closest("[data-jedit]")) { J.step = 0; journey(true); return; }
+ const rd = e.target.closest("[data-jread]"); if (rd) { e.preventDefault(); go(+rd.dataset.jread, true); return; }
+ const c = e.target.closest(".sc"); if (c) { go(+c.dataset.s, true); return; } const k = e.target.closest("[data-k]"); if (k) { if (+k.dataset.k === open) { open = -1; smap(); } else go(+k.dataset.k, true); return; } if (e.target.closest("[data-close]")) { const o = open; open = -1; smap(); const tl = document.querySelector(`.stile[data-k="${o}"]`); tl && tl.focus(); return; } const s = e.target.closest("[data-step]"); if (s) go(cur + +s.dataset.step, true); });
+if (location.hash && SVC.ar.s.some(x => x[0] === location.hash.slice(1))) setTimeout(() => go(cur, true), 80);
+addEventListener("hashchange", () => { const i = SVC.ar.s.findIndex(x => x[0] === location.hash.slice(1)); if (i >= 0 && i !== open) go(i, true); });
+</script>
+</body>
+</html>

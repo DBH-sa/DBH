@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تواصل معنا | Digital Business House</title><meta name="theme-color" content="#0B1738">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.cg{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin-top:-50px;position:relative;z-index:2}
+.one{padding:28px 30px}
+.one h2{font-size:22px}
+.one .hint{color:var(--muted);font-size:14.5px;margin-top:2px}
+.one label{display:block;font-weight:800;font-size:14.5px;margin-top:18px;color:var(--navy)}
+.one label small{font-weight:600;color:var(--muted)}
+.one textarea{width:100%;margin-top:8px;border:1.5px solid #d6e0f0;border-radius:16px;padding:14px 16px;font:inherit;font-size:16px;min-height:120px;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.one textarea:focus{outline:0;border-color:var(--bblue);box-shadow:0 0 0 4px rgba(8,103,193,.12)}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chs button{border:1px solid #d6e0f0;background:#fff;border-radius:999px;padding:6px 13px;font-size:14px;transition:all .2s}
+.chs button:hover{border-color:var(--navy)}
+.chs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pv{margin-top:20px;background:#e9f9ef;border-radius:16px;padding:14px 16px;position:relative}
+.pv small{color:#1d7a43;font-weight:800;font-size:12.5px}
+.pv p{white-space:pre-line;font-size:15px;color:#103a22;margin-top:4px;line-height:1.85}
+.send{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:12px;background:#25D366;color:#fff;font-weight:800;font-size:17px;border-radius:16px;padding:15px 20px;text-decoration:none;transition:box-shadow .2s,transform .15s}
+.send svg{width:24px;height:24px;fill:#fff}
+.send:hover{box-shadow:0 12px 30px rgba(37,211,102,.45)}.send:active{transform:scale(.98)}
+.priv{color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .card{padding:20px 22px}
+.det a,.det div{display:flex;gap:14px;align-items:center;text-decoration:none;padding:10px 0;border-bottom:1px solid #eef2f9}
+.det a:last-child,.det div:last-child{border:0}
+.ti{width:44px;height:44px;border-radius:14px;background:var(--navy);color:var(--lime);display:grid;place-items:center;flex:none}
+.ti.g{background:#25D366;color:#fff}.ti.g svg{width:22px;height:22px;fill:#fff}
+.det small{display:block;color:var(--muted);font-size:13px}
+.det b{font-size:16px}
+.socs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.socs a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}
+.socs a:hover{transform:translateY(-3px)}
+.socs svg{width:19px;height:19px;fill:#fff}
+.side h3{font-size:16px}
+@media(max-width:900px){.cg{grid-template-columns:1fr}.one{padding:22px 18px}}
+</style>
+</head>
+<body>
+<main id="main">
+ <section class="phero dark" style="padding-bottom:100px"><div class="wrap"><div class="crumb"><a href="index.html" data-go id="cH"></a><span aria-hidden="true">/</span><span id="cC"></span></div><div class="ey" data-brand>Digital Business House</div><h1 id="h1"></h1><p class="lead" id="lead"></p></div></section>
+ <section style="padding-bottom:84px"><div class="wrap cg">
+  <div class="card top one"><h2 id="fT"></h2><p class="hint" id="fS"></p>
+   <label for="msg" id="lM"></label><textarea id="msg"></textarea>
+   <label id="lS"></label><div class="chs" id="secs" role="group"></div>
+   <div class="pv" aria-live="polite"><small id="pvT"></small><p id="pv"></p></div>
+   <a class="send" id="send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span id="sendT"></span></a>
+   <p class="priv" id="priv"></p></div>
+  <div class="side"><div class="card det" id="det"></div><div class="card"><h3 id="fol"></h3><div class="socs" id="socs"></div></div></div>
+ </div></section>
+</main>
+<script src="site.js"></script>
+<script>
+const K = {
+ ar: { t: "تواصل معنا", h1: "ابدأ الحديث عن التحدي الذي تواجهه", lead: "فريق ديجتال بزنس هاوس مستعد لفهم احتياجات مؤسستك ومناقشة الخطوة المناسبة.",
+  fT: "طلب استشارة في خطوة واحدة", fS: "اكتب موضوعك، ثم اضغط الزر ليفتح واتساب والرسالة جاهزة.", lM: "ما القرار أو التحدي الذي تريد مناقشته؟", ph: "اكتب باختصار", lS: "المجال الأقرب لمؤسستك", opt: "(اختياري)",
+  pvT: "الرسالة التي ستُرسل", send: "أرسل عبر واتساب", priv: "لا يُرسل الموقع أي شيء. الزر يفتح واتساب والرسالة مكتوبة، وأنت من يضغط إرسال.",
+  hi: "مرحبًا ديجتال بزنس هاوس، أرغب في طلب استشارة بشأن خدماتكم.", kS: "المجال", kT: "الموضوع",
+  sectors: ["المصارف والخدمات المالية", "الرعاية الصحية والتقنيات الطبية", "التقنية والبنية التحتية"],
+  phone: "الهاتف", wa: "واتساب", mail: "البريد الإلكتروني", hq: "المقر الرئيسي", hqV: "الرياض، المملكة العربية السعودية", fol: "تابعنا" },
+ en: { t: "Contact", h1: "Tell us about your challenge", lead: "The Digital Business House team can learn about your organization’s needs and discuss an appropriate next step.",
+  fT: "Request a consultation in one step", fS: "Write your topic, then press the button to open WhatsApp with the message ready.", lM: "What decision or challenge would you like to discuss?", ph: "Write it briefly", lS: "Sector closest to your organization", opt: "(optional)",
+  pvT: "The message that will be sent", send: "Send on WhatsApp", priv: "The site sends nothing. The button opens WhatsApp with the message written, and you press send.",
+  hi: "Hello Digital Business House, I would like to request a consultation about your services.", kS: "Sector", kT: "Topic",
+  sectors: ["Banking & financial services", "Healthcare & medical technology", "Technology & infrastructure"],
+  phone: "Phone", wa: "WhatsApp", mail: "Email", hq: "Head office", hqV: "Riyadh, Saudi Arabia", fol: "Follow us" }
+};
+const SOC = [["LinkedIn", "https://www.linkedin.com/company/dbh-sa/", "linkedin", "#0A66C2"], ["Facebook", "https://www.facebook.com/DBH.DigitalBusinessHouse.sa/", "facebook", "#0866FF"], ["YouTube", "https://www.youtube.com/@DBH.SaudiArabia", "youtube", "#FF0000"], ["Instagram", "https://www.instagram.com/digitalbusinesshouse.sa/", "instagram", "radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)"], ["X", "https://x.com/DBHsaudiArabia", "x", "#000"], ["TikTok", "https://www.tiktok.com/@dbh.sa", "tiktok", "#000"], ["Snapchat", "https://www.snapchat.com/add/dbh.saudiarabia", "snapchat", "#FFFC00"]];
+const NOTES = { ar: ["الاستشارة بقت خطوة واحدة: تكتب الموضوع، تختار المجال لو حابب، وتضغط «أرسل عبر واتساب».", "المعاينة الخضرا بتوريك الرسالة اللي هتتبعت بالظبط قبل ما تضغط.", "العنوان والفقرة وبيانات التواصل وروابط الحسابات من صفحة «تواصل معنا» في dbh.sa، مع كتابة الاسم كامل بدل DBH.", "لو جربت المحاكي في الرئيسية، الموضوع بيتكتب هنا لوحده من آخر قرار كتبته.", "الموقع ما بيحفظش ولا بيبعت أي بيانات؛ واتساب بيتفتح فعلًا لما تضغط."], en: ["Consultation is now one step: write, optionally pick a sector, press Send on WhatsApp.", "The green preview shows exactly what will be sent.", "Text, details and social links from the dbh.sa Contact page, with the full company name.", "The site stores and sends nothing; WhatsApp really opens."] };
+const $ = id => document.getElementById(id), E = DBH.esc;
+let sec = -1;
+try { const l = sessionStorage.getItem("dbh-last"); if (l) $("msg").value = l; const s = sessionStorage.getItem("dbh-sector"); if (s !== null && +s >= 0) sec = +s; } catch (e) {}
+function msg() {
+ const t = K[DBH.lang], v = $("msg").value.trim();
+ return t.hi + (sec >= 0 ? `\n${t.kS}: ${t.sectors[sec]}` : "") + (v ? `\n${t.kT}: ${v}` : "");
+}
+function upd() { const m = msg(); $("pv").textContent = m; $("send").href = DBH.wa(m); }
+function paint(lang) {
+ const t = K[lang]; document.title = `${t.t} | ${DBH.name}`;
+ $("cH").textContent = lang === "ar" ? "الرئيسية" : "Home"; $("cC").textContent = t.t;
+ ["h1", "lead", "fT", "fS", "lM", "pvT", "priv", "fol"].forEach(k => $(k).textContent = t[k]);
+ $("lS").innerHTML = `${E(t.lS)} <small>${t.opt}</small>`; $("msg").placeholder = t.ph; $("sendT").textContent = t.send;
+ $("send").querySelector("svg").innerHTML = `<path d="${DBH.BRAND.whatsapp}"/>`;
+ $("secs").innerHTML = t.sectors.map((s, i) => `<button type="button" data-s="${i}" aria-pressed="${i === sec}">${E(s)}</button>`).join("");
+ $("det").innerHTML = `<a href="${DBH.waLink()}" target="_blank" rel="noopener"><span class="ti g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${DBH.BRAND.whatsapp}"/></svg></span><span><small>${t.wa}</small><b dir="ltr">+966502548246</b></span></a><a href="tel:+966502548246"><span class="ti">${DBH.ic("i-phone")}</span><span><small>${t.phone}</small><b dir="ltr">+966502548246</b></span></a><a href="mailto:info@dbh.sa"><span class="ti">${DBH.ic("i-mail")}</span><span><small>${t.mail}</small><b>info@dbh.sa</b></span></a><div><span class="ti">${DBH.ic("i-pin")}</span><span><small>${t.hq}</small><b>${E(t.hqV)}</b></span></div>`;
+ $("socs").innerHTML = SOC.map(s => `<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}" title="${s[0]}" style="background:${s[3]}"><svg viewBox="0 0 24 24" aria-hidden="true" ${s[2] === "snapchat" ? 'style="fill:#000"' : ""}><path d="${DBH.BRAND[s[2]]}"/></svg></a>`).join("");
+ upd();
+}
+DBH.init(5, paint, NOTES);
+$("msg").addEventListener("input", upd);
+document.addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) { sec = sec === +b.dataset.s ? -1 : +b.dataset.s; try { sessionStorage.setItem("dbh-sector", sec); } catch (x) {} document.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.s === sec)); upd(); } });
+</script>
+</body>
+</html>
